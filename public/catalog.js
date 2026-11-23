@@ -1,7 +1,36 @@
 /* Shared helpers for rendering the FO76 camp catalog.
-   Used by script.js (public site), admin.js (local editor), and contact.js (cart summary). */
+   Used by script.js (public site), admin.js (local editor), and request.js (cart summary). */
 
 const STAR_LABELS = { "1": "\u2605", "2": "\u2605\u2605", "3": "\u2605\u2605\u2605", "4": "\u2605\u2605\u2605\u2605" };
+
+const LOOT_GROUPS = [
+  { key: "outfit", label: "OUTFITS" },
+  { key: "headwear", label: "HEADWEAR" },
+  { key: "fasnacht", label: "FASNACHT MASKS" },
+  { key: "event", label: "EVENT AND HOLIDAY" },
+];
+
+// Groups inside resources and ammo.
+const STOCK_GROUPS = [
+  { key: "scrap", label: "SCRAP MATERIALS" },
+  { key: "flux", label: "FLUX AND NUCLEAR" },
+  { key: "ballistic", label: "BALLISTIC AMMO" },
+  { key: "energy", label: "ENERGY AMMO AND FUEL" },
+  { key: "heavy", label: "HEAVY AND EXPLOSIVE AMMO" },
+  { key: "other", label: "OTHER" },
+];
+
+// Groups inside the plan lists (the key is stored in each plan's categories).
+const PLAN_GROUPS = [
+  { key: "weapons", label: "WEAPON PLANS" },
+  { key: "weaponmods", label: "WEAPON MOD PLANS" },
+  { key: "armor", label: "ARMOR AND APPAREL PLANS" },
+  { key: "armormods", label: "ARMOR MOD PLANS" },
+  { key: "powerarmor", label: "POWER ARMOR PLANS" },
+  { key: "backpack", label: "BACKPACK PLANS" },
+  { key: "camp", label: "CAMP BUILD PLANS" },
+  { key: "other", label: "OTHER PLANS" },
+];
 
 const WEAPON_CATEGORIES = [
   { key: "blunt", label: "MELEE - BLUNT WEAPONS" },
@@ -142,7 +171,31 @@ function buildItemNode(it, opts) {
   const nameLine = document.createElement("span");
   nameLine.className = "item-name";
   nameLine.textContent = it.name;
+  if (it.available && it.qtyHave > 1) {
+    const q = document.createElement("span");
+    q.className = "item-qty";
+    q.textContent = " x" + it.qtyHave;
+    q.setAttribute("aria-label", it.qtyHave + " in stock");
+    nameLine.appendChild(q);
+  }
   body.appendChild(nameLine);
+
+  // What the owner would like in return, when they have said.
+  if (it.available && it.price) {
+    const text = priceText(it.price);
+    if (text) {
+      const ask = document.createElement("span");
+      ask.className = "item-price";
+      ask.textContent = "ASKING " + text + priceUnit(it.price);
+      body.appendChild(ask);
+    }
+    if (it.price.note) {
+      const note = document.createElement("span");
+      note.className = "item-ask";
+      note.textContent = it.price.note;
+      body.appendChild(note);
+    }
+  }
 
   if (it.material) {
     const mat = document.createElement("span");
@@ -158,7 +211,144 @@ function buildItemNode(it, opts) {
   }
   div.appendChild(body);
 
+  if (it.gearMods && it.gearMods.length && opts.selectable && it.available) return wrapWithGearMods(div, it, opts);
   return div;
+}
+
+/* Weapons and armor with standard mods get a small CUSTOMIZE button beside the row. It opens a
+   panel for that one item: a level (MAX unless changed) and one mod per slot. The choices are
+   stored on the same request line as the item, so the request never lists the same gear twice. */
+function cleanLevel(text) {
+  const v = String(text || "").trim().toUpperCase();
+  if (!v || v === "MAX") return "MAX";
+  const n = /^\d{1,2}$/.test(v) ? parseInt(v, 10) : 0;
+  return n >= 1 && n <= 50 ? String(n) : null;
+}
+
+function wrapWithGearMods(rowNode, it, opts) {
+  const mk = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+  const wrap = mk("div", "item-wrap");
+  const top = mk("div", "item-top");
+  top.appendChild(rowNode);
+  const btn = mk("button", "customize-btn", "CUSTOMIZE");
+  btn.type = "button";
+  btn.setAttribute("aria-expanded", "false");
+  top.appendChild(btn);
+  wrap.appendChild(top);
+  const note = mk("div", "cust-note");
+  note.hidden = true;
+  wrap.appendChild(note);
+
+  const panel = mk("div", "gear-panel");
+  panel.hidden = true;
+  wrap.appendChild(panel);
+  panel.appendChild(mk("div", "gear-title", "CUSTOMIZE: " + it.name));
+  panel.appendChild(mk("p", "hint", "Choose a level and one mod for each slot you care about. Leave a slot on No preference if you do not mind. This stays on the same line as the item in your request."));
+
+  const lvlRow = mk("label", "build-level");
+  lvlRow.append("LEVEL ");
+  const lvl = mk("input");
+  lvl.type = "text"; lvl.value = "MAX"; lvl.maxLength = 3; lvl.size = 4; lvl.autocomplete = "off";
+  lvl.setAttribute("aria-label", "Level, MAX or a number");
+  lvlRow.appendChild(lvl);
+  lvlRow.appendChild(mk("span", "build-lvl-hint", " MAX, or type a number from 1 to 50"));
+  panel.appendChild(lvlRow);
+
+  const uid = "b" + Math.random().toString(36).slice(2, 8);
+  const groups = []; // { g, none, inputs: [{ input, mod }] }
+  it.gearMods.forEach((g, gi) => {
+    panel.appendChild(mk("div", "modslot", ((g.piece ? g.piece + ": " : "") + g.slot).toUpperCase()));
+    const list = mk("div", "modlist");
+    const grp = { g, inputs: [] };
+    const chip = (label, value) => {
+      const lab = mk("label", "modchip");
+      const r = mk("input");
+      r.type = "radio"; r.name = uid + "-" + gi; r.value = value;
+      lab.append(r, document.createTextNode(label));
+      list.appendChild(lab);
+      return r;
+    };
+    grp.none = chip("No preference", "");
+    grp.none.checked = true;
+    for (const m of g.mods) grp.inputs.push({ input: chip(m.n, m.id), mod: m });
+    groups.push(grp);
+    panel.appendChild(list);
+  });
+
+  const actions = mk("div", "build-actions");
+  const save = mk("button", "btn primary", "SAVE TO MY REQUEST");
+  save.type = "button";
+  const reset = mk("button", "btn", "CLEAR CHOICES");
+  reset.type = "button";
+  const msg = mk("span", "build-msg");
+  actions.append(save, reset, msg);
+  panel.appendChild(actions);
+
+  const cb = rowNode.querySelector('input[type="checkbox"]');
+  const inCart = () => cartLoad().find((x) => x.id === it.id);
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    wrap.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function clearUi() {
+    lvl.value = "MAX";
+    groups.forEach((grp) => { grp.none.checked = true; });
+  }
+  function loadUi(entry) {
+    lvl.value = (entry && entry.level) || "MAX";
+    for (const grp of groups) {
+      grp.none.checked = true;
+      const chosen = ((entry && entry.mods) || []).find((p) => (p.piece || "") === (grp.g.piece || "") && p.slot === grp.g.slot);
+      if (chosen) { const hit = grp.inputs.find((x) => x.mod.n === chosen.mod); if (hit) hit.input.checked = true; }
+    }
+  }
+  function refresh() {
+    const e = inCart();
+    const custom = !!(e && ((e.mods && e.mods.length) || (e.level && e.level !== "MAX")));
+    btn.textContent = custom ? "CUSTOMIZED" : "CUSTOMIZE";
+    btn.classList.toggle("on", custom);
+    note.hidden = !custom;
+    if (custom) {
+      const n = (e.mods || []).length;
+      note.textContent = "Level " + (e.level || "MAX") + (n ? ", " + n + (n === 1 ? " mod" : " mods") + " chosen" : "");
+    }
+  }
+
+  btn.addEventListener("click", () => { if (panel.hidden) loadUi(inCart()); setOpen(panel.hidden); msg.textContent = ""; });
+  reset.addEventListener("click", () => {
+    clearUi();
+    if (inCart() && opts.onSelectToggle) opts.onSelectToggle({ id: it.id, name: it.name }, true);
+    refresh();
+    msg.className = "build-msg";
+    msg.textContent = "Cleared.";
+  });
+  save.addEventListener("click", () => {
+    const level = cleanLevel(lvl.value);
+    if (level === null) { msg.className = "build-msg err"; msg.textContent = "Level must be MAX or a number from 1 to 50."; return; }
+    const picks = [];
+    for (const grp of groups) {
+      const hit = grp.inputs.find((x) => x.input.checked);
+      if (hit) picks.push({ piece: grp.g.piece || "", slot: grp.g.slot, mod: hit.mod.n });
+    }
+    const entry = { id: it.id, name: it.name };
+    if (picks.length || level !== "MAX") { entry.level = level; if (picks.length) entry.mods = picks; }
+    if (opts.onSelectToggle) opts.onSelectToggle(entry, true);
+    if (cb) cb.checked = true;
+    refresh();
+    setOpen(false);
+  });
+  // Unchecking the item removes its line, customization included.
+  if (cb) cb.addEventListener("change", () => { if (!cb.checked) clearUi(); refresh(); });
+
+  refresh();
+  return wrap;
 }
 
 /* What goes into a request for this row. Mods always carry their star tier and the
@@ -168,7 +358,7 @@ function requestEntry(it, opts) {
   if (it.tier && opts.modType) {
     return {
       id: it.id + "@" + opts.modType,
-      name: it.tier + "-star " + it.name + " (" + (MOD_TYPE_LABELS[opts.modType] || opts.modType) + " mod)",
+      name: it.tier + "-star " + it.name + " (" + (MOD_TYPE_LABELS[opts.modType] || opts.modType) + " legendary mod)",
     };
   }
   return { id: it.id, name: it.name };
@@ -236,7 +426,7 @@ function renderModSection(container, modsByTier, opts) {
   container.innerHTML = "";
   const filterText = (opts.filterText || "").toLowerCase();
   const cols = document.createElement("div");
-  cols.className = "star-columns";
+  cols.className = "star-columns" + (!opts.editable && filterText ? " filtered" : "");
 
   ["1", "2", "3", "4"].forEach(star => {
     const items = (modsByTier[star] || []).filter(it => it.appliesTo.includes(opts.modType));
@@ -246,6 +436,8 @@ function renderModSection(container, modsByTier, opts) {
       return true;
     });
 
+    // While searching, a star level with no match is left out instead of showing "n/a".
+    if (!opts.editable && filterText && visible.length === 0) return;
     const col = document.createElement("div");
     col.className = "star-col";
     const head = document.createElement("div");

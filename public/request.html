@@ -29,37 +29,63 @@
 
   <nav class="nav-row" id="navRow" style="display:none;">
     <a href="index.html">CATALOG</a>
-    <a href="contact.html" class="active">REQUEST</a>
+    <a href="wanted.html">WANTED BOARD</a>
+    <a href="request.html" class="active">REQUEST</a>
+    <a href="order.html">MY REQUESTS</a>
     <span class="theme-slot" id="themeSlot"></span>
   </nav>
 
-  <main id="contactMain" style="display:none;">
+  <main id="requestMain" style="display:none;">
     <section class="section">
       <div class="section-head"><span class="section-title">BUILD A REQUEST</span></div>
-      <p class="tagline">This site does not send anything. Fill this in, copy the message, and send it to the owner in-game or on Discord.</p>
+      <p class="tagline">This request form proposes a trade. Nothing is final until the request is accepted. Press SEND REQUEST and you get a private link to track your request, message us, and turn on browser notifications for replies.</p>
 
-      <form class="contact-form" id="contactForm">
+      <form class="request-form" id="requestForm">
         <div class="form-field">
           <label for="fIgn">YOUR IN-GAME NAME</label>
           <input type="text" id="fIgn" name="ign" maxlength="60">
         </div>
         <div class="form-field">
-          <label for="fWants">WHAT YOU'RE LOOKING FOR</label>
+          <label for="fDiscord" id="fDiscordLabel">YOUR DISCORD (OPTIONAL, SO WE CAN REACH YOU)</label>
+          <input type="text" id="fDiscord" name="discord" maxlength="60" autocomplete="off">
+          <label class="row-check" for="fDiscordOk"><input type="checkbox" id="fDiscordOk" name="discordOk"><span>It is okay to message me on Discord about this request</span></label>
+          <p class="hint" id="discordHint"></p>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-field">
+          <label>ITEMS YOU ARE REQUESTING</label>
+          <div id="cartList"></div>
+        </div>
+        <div class="form-field" id="offerField" style="display:none;">
+          <label>ITEMS YOU ARE OFFERING FROM THE WANTED BOARD</label>
+          <div id="offerList"></div>
+        </div>
+        <div class="note" id="suggestBox" style="display:none;">
+          <p id="suggestText" style="margin:0 0 4px;"></p>
+          <p id="suggestNotes" class="hint" style="margin:0 0 6px;"></p>
+          <button type="button" class="btn" id="suggestUse">RESET TO THE ASKING PRICE</button>
+        </div>
+        <div class="form-field" id="capsField" style="display:none;">
+          <label for="fCaps" id="fCapsLabel">CAPS YOU ARE OFFERING</label>
+          <input type="number" id="fCaps" name="caps" min="0" step="1" inputmode="numeric" placeholder="0">
+          <p class="cap-note" id="capsNote"></p>
+        </div>
+        <div class="form-field">
+          <label for="fWants">ANYTHING ELSE YOU'RE LOOKING FOR (OPTIONAL)</label>
           <textarea id="fWants" name="wants"></textarea>
         </div>
         <div class="form-field">
-          <label for="fOffering">WHAT YOU'RE OFFERING</label>
+          <label for="fOffering" id="fOfferingLabel">WHAT ARE YOU WILLING TO TRADE? (OPTIONAL)</label>
           <textarea id="fOffering" name="offering"></textarea>
+          <p class="hint" id="offeringHint"></p>
         </div>
         <div class="form-field">
           <label for="fMessage">MESSAGE</label>
           <textarea id="fMessage" name="message"></textarea>
         </div>
-        <div class="form-field">
-          <label for="fPreview">YOUR REQUEST</label>
-          <textarea id="fPreview" readonly rows="9"></textarea>
+        <div class="form-actions">
+          <button type="button" class="submit-btn" id="sendBtn">SEND REQUEST</button>
         </div>
-        <button type="button" class="submit-btn" id="copyBtn">COPY REQUEST</button>
         <div class="form-status" id="formStatus"></div>
       </form>
     </section>
@@ -73,9 +99,12 @@
   </div>
 </div>
 
+<script src="demo.js"></script>
+<script src="site.js"></script>
 <script src="notice.js"></script>
+<script src="closed.js"></script>
 <script src="catalog.js"></script>
 <script src="cart.js"></script>
-<script src="contact.js"></script>
+<script src="request.js"></script>
 </body>
 </html>

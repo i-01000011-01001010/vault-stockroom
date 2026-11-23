@@ -1,0 +1,404 @@
+{
+ "schema": 1,
+ "version": "2026.11.16.3",
+ "sections": [
+  {
+   "id": "resources",
+   "title": "RESOURCES",
+   "kind": "stock",
+   "sort": 9
+  },
+  {
+   "id": "ammo",
+   "title": "AMMO",
+   "kind": "stock",
+   "sort": 10
+  }
+ ],
+ "items": [
+  {
+   "id": "rs-acid",
+   "section": "resources",
+   "name": "Acid",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-adhesive",
+   "section": "resources",
+   "name": "Adhesive",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-aluminum",
+   "section": "resources",
+   "name": "Aluminum",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-antiseptic",
+   "section": "resources",
+   "name": "Antiseptic",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-asbestos",
+   "section": "resources",
+   "name": "Asbestos",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-ballistic-fiber",
+   "section": "resources",
+   "name": "Ballistic Fiber",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-black-titanium",
+   "section": "resources",
+   "name": "Black Titanium",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-bone",
+   "section": "resources",
+   "name": "Bone",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-ceramic",
+   "section": "resources",
+   "name": "Ceramic",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-circuitry",
+   "section": "resources",
+   "name": "Circuitry",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-cloth",
+   "section": "resources",
+   "name": "Cloth",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-concrete",
+   "section": "resources",
+   "name": "Concrete",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-copper",
+   "section": "resources",
+   "name": "Copper",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-cork",
+   "section": "resources",
+   "name": "Cork",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-crystal",
+   "section": "resources",
+   "name": "Crystal",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-fertilizer",
+   "section": "resources",
+   "name": "Fertilizer",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-fiber-optics",
+   "section": "resources",
+   "name": "Fiber Optics",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-fiberglass",
+   "section": "resources",
+   "name": "Fiberglass",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-gears",
+   "section": "resources",
+   "name": "Gears",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-glass",
+   "section": "resources",
+   "name": "Glass",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-gold",
+   "section": "resources",
+   "name": "Gold",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-gunpowder",
+   "section": "resources",
+   "name": "Gunpowder",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-lead",
+   "section": "resources",
+   "name": "Lead",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-leather",
+   "section": "resources",
+   "name": "Leather",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-nuclear-material",
+   "section": "resources",
+   "name": "Nuclear Material",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-oil",
+   "section": "resources",
+   "name": "Oil",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-plastic",
+   "section": "resources",
+   "name": "Plastic",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-rubber",
+   "section": "resources",
+   "name": "Rubber",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-screws",
+   "section": "resources",
+   "name": "Screws",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-silver",
+   "section": "resources",
+   "name": "Silver",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-springs",
+   "section": "resources",
+   "name": "Springs",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-steel",
+   "section": "resources",
+   "name": "Steel",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-wood",
+   "section": "resources",
+   "name": "Wood",
+   "group": "scrap"
+  },
+  {
+   "id": "rs-cobalt-flux",
+   "section": "resources",
+   "name": "Cobalt Flux",
+   "group": "flux"
+  },
+  {
+   "id": "rs-crimson-flux",
+   "section": "resources",
+   "name": "Crimson Flux",
+   "group": "flux"
+  },
+  {
+   "id": "rs-fluorescent-flux",
+   "section": "resources",
+   "name": "Fluorescent Flux",
+   "group": "flux"
+  },
+  {
+   "id": "rs-stable-flux",
+   "section": "resources",
+   "name": "Stable Flux",
+   "group": "flux"
+  },
+  {
+   "id": "rs-violet-flux",
+   "section": "resources",
+   "name": "Violet Flux",
+   "group": "flux"
+  },
+  {
+   "id": "rs-yellowcake",
+   "section": "resources",
+   "name": "Yellowcake",
+   "group": "flux"
+  },
+  {
+   "id": "am-22-lr-round",
+   "section": "ammo",
+   "name": ".22 LR Round",
+   "group": "ballistic"
+  },
+  {
+   "id": "am-308-round",
+   "section": "ammo",
+   "name": ".308 Round",
+   "group": "ballistic"
+  },
+  {
+   "id": "am-38-round",
+   "section": "ammo",
+   "name": ".38 Round",
+   "group": "ballistic"
+  },
+  {
+   "id": "am-44-round",
+   "section": "ammo",
+   "name": ".44 Round",
+   "group": "ballistic"
+  },
+  {
+   "id": "am-45-round",
+   "section": "ammo",
+   "name": ".45 Round",
+   "group": "ballistic"
+  },
+  {
+   "id": "am-50-cal-round",
+   "section": "ammo",
+   "name": ".50 Cal Round",
+   "group": "ballistic"
+  },
+  {
+   "id": "am-10mm-round",
+   "section": "ammo",
+   "name": "10mm Round",
+   "group": "ballistic"
+  },
+  {
+   "id": "am-5-56-round",
+   "section": "ammo",
+   "name": "5.56 Round",
+   "group": "ballistic"
+  },
+  {
+   "id": "am-5mm-round",
+   "section": "ammo",
+   "name": "5mm Round",
+   "group": "ballistic"
+  },
+  {
+   "id": "am-flare",
+   "section": "ammo",
+   "name": "Flare",
+   "group": "ballistic"
+  },
+  {
+   "id": "am-shotgun-shell",
+   "section": "ammo",
+   "name": "Shotgun Shell",
+   "group": "ballistic"
+  },
+  {
+   "id": "am-2mm-electromagnetic-cartridge",
+   "section": "ammo",
+   "name": "2mm Electromagnetic Cartridge",
+   "group": "energy"
+  },
+  {
+   "id": "am-alien-blaster-round",
+   "section": "ammo",
+   "name": "Alien Blaster Round",
+   "group": "energy"
+  },
+  {
+   "id": "am-cryo-cell",
+   "section": "ammo",
+   "name": "Cryo Cell",
+   "group": "energy"
+  },
+  {
+   "id": "am-flamer-fuel",
+   "section": "ammo",
+   "name": "Flamer Fuel",
+   "group": "energy"
+  },
+  {
+   "id": "am-fusion-cell",
+   "section": "ammo",
+   "name": "Fusion Cell",
+   "group": "energy"
+  },
+  {
+   "id": "am-fusion-core",
+   "section": "ammo",
+   "name": "Fusion Core",
+   "group": "energy"
+  },
+  {
+   "id": "am-gamma-round",
+   "section": "ammo",
+   "name": "Gamma Round",
+   "group": "energy"
+  },
+  {
+   "id": "am-plasma-cartridge",
+   "section": "ammo",
+   "name": "Plasma Cartridge",
+   "group": "energy"
+  },
+  {
+   "id": "am-40mm-grenade",
+   "section": "ammo",
+   "name": "40mm Grenade",
+   "group": "heavy"
+  },
+  {
+   "id": "am-cannonball",
+   "section": "ammo",
+   "name": "Cannonball",
+   "group": "heavy"
+  },
+  {
+   "id": "am-mini-nuke",
+   "section": "ammo",
+   "name": "Mini Nuke",
+   "group": "heavy"
+  },
+  {
+   "id": "am-missile",
+   "section": "ammo",
+   "name": "Missile",
+   "group": "heavy"
+  },
+  {
+   "id": "am-railway-spike",
+   "section": "ammo",
+   "name": "Railway Spike",
+   "group": "heavy"
+  },
+  {
+   "id": "am-syringer-ammo",
+   "section": "ammo",
+   "name": "Syringer Ammo",
+   "group": "heavy"
+  }
+ ]
+}

@@ -1,0 +1,2815 @@
+{
+ "schema": 1,
+ "version": "2026.11.16.1",
+ "note": "Looted and event apparel with no plan to craft it. Built from the game data dump; lootability is not confirmed by that data, so trim the list in the admin if something is wrong.",
+ "items": [
+  {
+   "id": "la-radstag-hide-outfit",
+   "section": "looted",
+   "name": "Radstag Hide Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-army-fatigues",
+   "section": "looted",
+   "name": "Army Fatigues",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-wraparound-goggles",
+   "section": "looted",
+   "name": "Wraparound Goggles",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-explorer-outfit",
+   "section": "looted",
+   "name": "Explorer Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-scavenger-outfit",
+   "section": "looted",
+   "name": "Scavenger Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-tattered-field-jacket",
+   "section": "looted",
+   "name": "Tattered Field Jacket",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-leather-coat",
+   "section": "looted",
+   "name": "Leather Coat",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-traveling-leather-coat",
+   "section": "looted",
+   "name": "Traveling Leather Coat",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-metal-helmet",
+   "section": "looted",
+   "name": "Metal Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-surgical-mask",
+   "section": "looted",
+   "name": "Surgical Mask",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-wrapped-cap",
+   "section": "looted",
+   "name": "Wrapped Cap",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-patched-suit",
+   "section": "looted",
+   "name": "Patched Suit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-patched-three-piece-suit",
+   "section": "looted",
+   "name": "Patched Three-Piece Suit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-padded-blue-jacket",
+   "section": "looted",
+   "name": "Padded Blue Jacket",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-drifter-outfit",
+   "section": "looted",
+   "name": "Drifter Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-surveyor-outfit",
+   "section": "looted",
+   "name": "Surveyor Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-wasteland-rags",
+   "section": "looted",
+   "name": "Wasteland Rags",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-engineers-uniform",
+   "section": "looted",
+   "name": "Engineer's Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-bomber-jacket",
+   "section": "looted",
+   "name": "Bomber Jacket",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-field-scribes-uniform",
+   "section": "looted",
+   "name": "Field Scribe's Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-science-scribes-uniform",
+   "section": "looted",
+   "name": "Science Scribe's Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-farmhand-clothes",
+   "section": "looted",
+   "name": "Farmhand Clothes",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-suspenders-and-slacks",
+   "section": "looted",
+   "name": "Suspenders and Slacks",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-red-dress",
+   "section": "looted",
+   "name": "Red Dress",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-tattered-rags",
+   "section": "looted",
+   "name": "Tattered Rags",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-winter-jacket-and-jeans",
+   "section": "looted",
+   "name": "Winter Jacket and Jeans",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-combat-armor-helmet",
+   "section": "looted",
+   "name": "Combat Armor Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-casual-outfit",
+   "section": "looted",
+   "name": "Casual Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-baseball-uniform",
+   "section": "looted",
+   "name": "Baseball Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-pastors-vestments",
+   "section": "looted",
+   "name": "Pastor's Vestments",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-t-shirt-and-slacks",
+   "section": "looted",
+   "name": "T-Shirt and Slacks",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-dirty-tan-suit",
+   "section": "looted",
+   "name": "Dirty Tan Suit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-lab-coat",
+   "section": "looted",
+   "name": "Lab Coat",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-bathrobe",
+   "section": "looted",
+   "name": "Bathrobe",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-longshoreman-outfit",
+   "section": "looted",
+   "name": "Longshoreman Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-lettermans-jacket-and-jeans",
+   "section": "looted",
+   "name": "Letterman's Jacket and Jeans",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-brotherhood-scribe-outfit",
+   "section": "looted",
+   "name": "Brotherhood Scribe Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-green-shirt-and-combat-boots",
+   "section": "looted",
+   "name": "Green Shirt and Combat Boots",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-dirty-army-fatigues",
+   "section": "looted",
+   "name": "Dirty Army Fatigues",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-ratty-skirt",
+   "section": "looted",
+   "name": "Ratty Skirt",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-mechanic-jumpsuit",
+   "section": "looted",
+   "name": "Mechanic Jumpsuit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-fishermans-outfit",
+   "section": "looted",
+   "name": "Fisherman's Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-fishermans-overalls",
+   "section": "looted",
+   "name": "Fisherman's Overalls",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-hunters-long-coat",
+   "section": "looted",
+   "name": "Hunter's Long Coat",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-grey-fishermans-overalls",
+   "section": "looted",
+   "name": "Grey Fisherman's Overalls",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-brown-fishermans-overalls",
+   "section": "looted",
+   "name": "Brown Fisherman's Overalls",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-western-outfit",
+   "section": "looted",
+   "name": "Western Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-western-outfit-and-chaps",
+   "section": "looted",
+   "name": "Western Outfit and Chaps",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-nuka-world-geyser-jacket-and-jeans",
+   "section": "looted",
+   "name": "Nuka-World Geyser Jacket and Jeans",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-bottle-and-cappy-orange-jacket-and-jeans",
+   "section": "looted",
+   "name": "Bottle and Cappy Orange Jacket and Jeans",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-bottle-and-cappy-red-jacket-and-jeans",
+   "section": "looted",
+   "name": "Bottle and Cappy Red Jacket and Jeans",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-nuka-world-jacket-and-jeans",
+   "section": "looted",
+   "name": "Nuka-World Jacket and Jeans",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-cappy-jacket-and-jeans",
+   "section": "looted",
+   "name": "Cappy Jacket and Jeans",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-tattered-mole-head",
+   "section": "looted",
+   "name": "Tattered Mole Head",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-wood-helmet",
+   "section": "looted",
+   "name": "Wood Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-police-uniform",
+   "section": "looted",
+   "name": "Police Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-uniform-red",
+   "section": "looted",
+   "name": "Asylum Worker Uniform Red",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-uniform-yellow",
+   "section": "looted",
+   "name": "Asylum Worker Uniform Yellow",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-uniform-green",
+   "section": "looted",
+   "name": "Asylum Worker Uniform Green",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-uniform-forest",
+   "section": "looted",
+   "name": "Asylum Worker Uniform Forest",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-uniform-white",
+   "section": "looted",
+   "name": "Asylum Worker Uniform White",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-uniform-brown",
+   "section": "looted",
+   "name": "Asylum Worker Uniform Brown",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-uniform-blue",
+   "section": "looted",
+   "name": "Asylum Worker Uniform Blue",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-uniform-pink",
+   "section": "looted",
+   "name": "Asylum Worker Uniform Pink",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-uniform-white-dirty",
+   "section": "looted",
+   "name": "Asylum Worker Uniform White Dirty",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-uniform-weathered",
+   "section": "looted",
+   "name": "Asylum Worker Uniform Weathered",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-fireman-uniform",
+   "section": "looted",
+   "name": "Fireman Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-miner-uniform",
+   "section": "looted",
+   "name": "Miner Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-pristine-miner-uniform",
+   "section": "looted",
+   "name": "Pristine Miner Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-straight-jacket",
+   "section": "looted",
+   "name": "Straight Jacket",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-straight-jacket-clean",
+   "section": "looted",
+   "name": "Straight Jacket Clean",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-tattered-mole-outfit",
+   "section": "looted",
+   "name": "Tattered Mole Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-clown-outfit",
+   "section": "looted",
+   "name": "Clown Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-amusement-park-worker-outfit",
+   "section": "looted",
+   "name": "Amusement Park Worker Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-ranger-outfit",
+   "section": "looted",
+   "name": "Ranger Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-ranger-outfit-clean",
+   "section": "looted",
+   "name": "Ranger Outfit Clean",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-ritual-bindings",
+   "section": "looted",
+   "name": "Ritual Bindings",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-soiled-mr-fuzzy-mascot-head",
+   "section": "looted",
+   "name": "Soiled Mr. Fuzzy Mascot Head",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-soiled-mr-fuzzy-mascot-suit",
+   "section": "looted",
+   "name": "Soiled Mr. Fuzzy Mascot Suit",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-steel-worker-uniform",
+   "section": "looted",
+   "name": "Steel Worker Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-clean-steel-worker-uniform",
+   "section": "looted",
+   "name": "Clean Steel Worker Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-enclave-officer-uniform",
+   "section": "looted",
+   "name": "Enclave Officer Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-swimsuit",
+   "section": "looted",
+   "name": "Swimsuit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-spacesuit",
+   "section": "looted",
+   "name": "Spacesuit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-clean-spacesuit",
+   "section": "looted",
+   "name": "Clean Spacesuit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-brotherhood-lab-coat",
+   "section": "looted",
+   "name": "Brotherhood Lab Coat",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-grafton-monsters-jacket-and-jeans",
+   "section": "looted",
+   "name": "Grafton Monsters Jacket and Jeans",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-fire-breather-uniform",
+   "section": "looted",
+   "name": "Fire Breather Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-golf-outfit",
+   "section": "looted",
+   "name": "Golf Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-golf-skirt",
+   "section": "looted",
+   "name": "Golf Skirt",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-vtu-jacket-and-jeans",
+   "section": "looted",
+   "name": "VTU Jacket and Jeans",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-white-powder-jumpsuit",
+   "section": "looted",
+   "name": "White Powder Jumpsuit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-forest-camo-jumpsuit",
+   "section": "looted",
+   "name": "Forest Camo Jumpsuit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-skiing-red-and-green-outfit",
+   "section": "looted",
+   "name": "Skiing Red And Green Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-whitespring-jumpsuit",
+   "section": "looted",
+   "name": "Whitespring Jumpsuit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-bos-jumpsuit",
+   "section": "looted",
+   "name": "BOS Jumpsuit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-responders-paramedic-jumpsuit",
+   "section": "looted",
+   "name": "Responders Paramedic Jumpsuit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-skiing-navy-and-orange-outfit",
+   "section": "looted",
+   "name": "Skiing Navy And Orange Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-responder-police-uniform",
+   "section": "looted",
+   "name": "Responder Police Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-responder-fireman-uniform",
+   "section": "looted",
+   "name": "Responder Fireman Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-camden-park-uniform",
+   "section": "looted",
+   "name": "Camden Park Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-nurse-uniform",
+   "section": "looted",
+   "name": "Nurse Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-jack-olantern-pant-suit",
+   "section": "looted",
+   "name": "Jack O'Lantern Pant Suit",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-jaguar-pant-suit",
+   "section": "looted",
+   "name": "Jaguar Pant Suit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-jack-olantern-short-suit",
+   "section": "looted",
+   "name": "Jack O'Lantern Short Suit",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-sheepsquatch-mascot-head",
+   "section": "looted",
+   "name": "Sheepsquatch Mascot Head",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-sheepsquatch-mascot-outfit",
+   "section": "looted",
+   "name": "Sheepsquatch Mascot Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-arktos-lab-coat",
+   "section": "looted",
+   "name": "Arktos Lab Coat",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-imposter-sheepsquatch-helmet",
+   "section": "looted",
+   "name": "Imposter Sheepsquatch Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-imposter-sheepsquatch-outfit",
+   "section": "looted",
+   "name": "Imposter Sheepsquatch Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-white-wolf-fedora",
+   "section": "looted",
+   "name": "White Wolf Fedora",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-prc-uniform",
+   "section": "looted",
+   "name": "PRC Uniform",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-bloody-chef-outfit",
+   "section": "looted",
+   "name": "Bloody Chef Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-fashionable-raider-outfit",
+   "section": "looted",
+   "name": "Fashionable Raider Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-fashionable-raider-hat",
+   "section": "looted",
+   "name": "Fashionable Raider Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-worker-outfit",
+   "section": "looted",
+   "name": "Worker Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-worker-hat",
+   "section": "looted",
+   "name": "Worker Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-pirate-costume-hat",
+   "section": "looted",
+   "name": "Pirate Costume Hat",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-pirate-costume",
+   "section": "looted",
+   "name": "Pirate Costume",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-duchesss-outfit",
+   "section": "looted",
+   "name": "Duchess's Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-blue-ridge-caravan-outfit",
+   "section": "looted",
+   "name": "Blue Ridge Caravan Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-blue-ridge-caravan-coat",
+   "section": "looted",
+   "name": "Blue Ridge Caravan Coat",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-hip-glasses",
+   "section": "looted",
+   "name": "Hip Glasses",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-blood-eagle-leather-jacket-and-jeans",
+   "section": "looted",
+   "name": "Blood Eagle Leather Jacket and Jeans",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-american-trucker-cap",
+   "section": "looted",
+   "name": "American Trucker Cap",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-caravan-trader-outfit",
+   "section": "looted",
+   "name": "Caravan Trader Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-mobster-suit",
+   "section": "looted",
+   "name": "Mobster Suit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-communist-commander-outfit",
+   "section": "looted",
+   "name": "Communist Commander Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-strongman-outfit",
+   "section": "looted",
+   "name": "Strongman Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-brotherhood-of-steel-beret",
+   "section": "looted",
+   "name": "Brotherhood Of Steel Beret",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-steel-dawn-fatigues",
+   "section": "looted",
+   "name": "Steel Dawn Fatigues",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-steel-dawn-beret",
+   "section": "looted",
+   "name": "Steel Dawn Beret",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-black-eyepatch",
+   "section": "looted",
+   "name": "Black Eyepatch",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-chally-the-moo-moo-mask",
+   "section": "looted",
+   "name": "Chally the Moo-Moo Mask",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-chally-the-moo-moo-outfit",
+   "section": "looted",
+   "name": "Chally the Moo-Moo Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-american-tank-helmet",
+   "section": "looted",
+   "name": "American Tank Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-grafton-monster-mask",
+   "section": "looted",
+   "name": "Grafton Monster Mask",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-deathclaw-hunter-outfit",
+   "section": "looted",
+   "name": "Deathclaw Hunter Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-brotherhood-special-ops-mask",
+   "section": "looted",
+   "name": "Brotherhood Special Ops Mask",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-brotherhood-special-ops-suit",
+   "section": "looted",
+   "name": "Brotherhood Special Ops Suit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-fieldsurgeon-outfit",
+   "section": "looted",
+   "name": "FieldSurgeon Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-tulip-sky-blue-pant-suit",
+   "section": "looted",
+   "name": "Tulip Sky Blue Pant Suit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-brotherhood-of-steel-infantry-hood",
+   "section": "looted",
+   "name": "Brotherhood of Steel Infantry Hood",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-skull-lord-blood-eagle-suit",
+   "section": "looted",
+   "name": "Skull Lord Blood Eagle Suit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-skull-lord-blood-eagle-helmet",
+   "section": "looted",
+   "name": "Skull Lord Blood Eagle Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-garrahan-foreman-helmet",
+   "section": "looted",
+   "name": "Garrahan Foreman Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-garrahan-foreman-outfit",
+   "section": "looted",
+   "name": "Garrahan Foreman Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-cultist-elder-robe",
+   "section": "looted",
+   "name": "Cultist Elder Robe",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-cultist-high-priest-robe",
+   "section": "looted",
+   "name": "Cultist High Priest Robe",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-cultist-enlightened-robe",
+   "section": "looted",
+   "name": "Cultist Enlightened Robe",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-cultist-adept-robe",
+   "section": "looted",
+   "name": "Cultist Adept Robe",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-cultist-neophyte-robe",
+   "section": "looted",
+   "name": "Cultist Neophyte Robe",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-communist-commander-hat",
+   "section": "looted",
+   "name": "Communist Commander Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-nuka-world-on-tour-shirt",
+   "section": "looted",
+   "name": "Nuka-World On Tour Shirt",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-nuka-cola-jacket-and-jeans",
+   "section": "looted",
+   "name": "Nuka-Cola Jacket and Jeans",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-bottle-and-cappy-jacket-and-jeans",
+   "section": "looted",
+   "name": "Bottle and Cappy Jacket and Jeans",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-nuka-cade-jumpsuit",
+   "section": "looted",
+   "name": "Nuka-Cade Jumpsuit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-cappy-hat",
+   "section": "looted",
+   "name": "Cappy Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-cultist-elder-clothes",
+   "section": "looted",
+   "name": "Cultist Elder Clothes",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-bear-gas-mask",
+   "section": "looted",
+   "name": "Bear Gas Mask",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-rooster-gas-mask",
+   "section": "looted",
+   "name": "Rooster Gas Mask",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-gazelle-gas-mask",
+   "section": "looted",
+   "name": "Gazelle Gas Mask",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-black-cowboy-hat",
+   "section": "looted",
+   "name": "Black Cowboy Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-muni-outfit",
+   "section": "looted",
+   "name": "Muni Outfit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-cultists-garments",
+   "section": "looted",
+   "name": "Cultist's Garments",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-cultist-eventide-robe",
+   "section": "looted",
+   "name": "Cultist Eventide Robe",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-patient-gown",
+   "section": "looted",
+   "name": "Patient Gown",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-marshal-mallow-t-shirt-and-shorts",
+   "section": "looted",
+   "name": "Marshal Mallow T-Shirt and Shorts",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-jack-olantern-dress",
+   "section": "looted",
+   "name": "Jack O'Lantern Dress",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-doctor-head-mirror",
+   "section": "looted",
+   "name": "Doctor Head Mirror",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-ringmaster-outfit",
+   "section": "looted",
+   "name": "Ringmaster Outfit",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-ringmaster-hat",
+   "section": "looted",
+   "name": "Ringmaster Hat",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-clean-ratty-skirt",
+   "section": "looted",
+   "name": "Clean Ratty Skirt",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-dotties-lab-coat",
+   "section": "looted",
+   "name": "Dottie's Lab Coat",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-drifter-helmet",
+   "section": "looted",
+   "name": "Drifter Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-fez",
+   "section": "looted",
+   "name": "Fez",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-captain-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Captain Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-captain-mask",
+   "section": "looted",
+   "name": "Fasnacht Captain Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-bone-head-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Bone Head Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-bone-head-mask",
+   "section": "looted",
+   "name": "Fasnacht Bone Head Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-thrasher-mask",
+   "section": "looted",
+   "name": "Thrasher Mask",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-thrasher-outfit",
+   "section": "looted",
+   "name": "Thrasher Outfit",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-the-subjugator-outfit",
+   "section": "looted",
+   "name": "The Subjugator Outfit",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-roller-derby-outfit",
+   "section": "looted",
+   "name": "Roller Derby Outfit",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-the-subjugator-mask",
+   "section": "looted",
+   "name": "The Subjugator Mask",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-thunderstruck-helmet",
+   "section": "looted",
+   "name": "Thunderstruck Helmet",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-thunderstruck-armor-outfit",
+   "section": "looted",
+   "name": "Thunderstruck Armor Outfit",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-slasher-minion-outfit",
+   "section": "looted",
+   "name": "Slasher Minion Outfit",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-assault-gas-mask",
+   "section": "looted",
+   "name": "Assault Gas Mask",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-gas-mask",
+   "section": "looted",
+   "name": "Gas Mask",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-welding-goggles",
+   "section": "looted",
+   "name": "Welding Goggles",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-green-hood",
+   "section": "looted",
+   "name": "Green Hood",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-red-bandana",
+   "section": "looted",
+   "name": "Red Bandana",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-crumpled-fedora",
+   "section": "looted",
+   "name": "Crumpled Fedora",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-trilby-hat",
+   "section": "looted",
+   "name": "Trilby Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-newsboy-cap",
+   "section": "looted",
+   "name": "Newsboy Cap",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-green-rag-hat",
+   "section": "looted",
+   "name": "Green Rag Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-welding-helmet",
+   "section": "looted",
+   "name": "Welding Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-bos-hood",
+   "section": "looted",
+   "name": "BOS Hood",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-flight-helmet",
+   "section": "looted",
+   "name": "Flight Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-field-scribes-hat",
+   "section": "looted",
+   "name": "Field Scribe's Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-medical-goggles",
+   "section": "looted",
+   "name": "Medical Goggles",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-battered-fedora",
+   "section": "looted",
+   "name": "Battered Fedora",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-sunglasses",
+   "section": "looted",
+   "name": "Sunglasses",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-bowler-hat",
+   "section": "looted",
+   "name": "Bowler Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-fashionable-glasses",
+   "section": "looted",
+   "name": "Fashionable Glasses",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-ushanka-hat",
+   "section": "looted",
+   "name": "Ushanka Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-gray-knit-cap",
+   "section": "looted",
+   "name": "Gray Knit Cap",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-hard-hat",
+   "section": "looted",
+   "name": "Hard Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-chef-hat",
+   "section": "looted",
+   "name": "Chef Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-sea-captains-hat",
+   "section": "looted",
+   "name": "Sea Captain's Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-gas-mask-with-goggles",
+   "section": "looted",
+   "name": "Gas Mask with Goggles",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-dirty-fedora",
+   "section": "looted",
+   "name": "Dirty Fedora",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-mining-helmet",
+   "section": "looted",
+   "name": "Mining Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-faded-visor",
+   "section": "looted",
+   "name": "Faded Visor",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-black-rim-glasses",
+   "section": "looted",
+   "name": "Black-Rim Glasses",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-baseball-cap",
+   "section": "looted",
+   "name": "Baseball Cap",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-military-cap",
+   "section": "looted",
+   "name": "Military Cap",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-patrolman-sunglasses",
+   "section": "looted",
+   "name": "Patrolman Sunglasses",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-sack-hood",
+   "section": "looted",
+   "name": "Sack Hood",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-sack-hood-with-hoses",
+   "section": "looted",
+   "name": "Sack Hood with Hoses",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-sack-hood-with-straps",
+   "section": "looted",
+   "name": "Sack Hood with Straps",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-blue-bandana",
+   "section": "looted",
+   "name": "Blue Bandana",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-leopard-print-bandana",
+   "section": "looted",
+   "name": "Leopard Print Bandana",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-skull-bandana",
+   "section": "looted",
+   "name": "Skull Bandana",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-camo-bandana",
+   "section": "looted",
+   "name": "Camo Bandana",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-green-bandana",
+   "section": "looted",
+   "name": "Green Bandana",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-striped-bandana",
+   "section": "looted",
+   "name": "Striped Bandana",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-bowler",
+   "section": "looted",
+   "name": "Bowler",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-eyeglasses",
+   "section": "looted",
+   "name": "Eyeglasses",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-yellow-slicker-hat",
+   "section": "looted",
+   "name": "Yellow Slicker Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-fishermans-hat",
+   "section": "looted",
+   "name": "Fisherman's Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-wool-fishermans-cap",
+   "section": "looted",
+   "name": "Wool Fisherman's Cap",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-old-fishermans-hat",
+   "section": "looted",
+   "name": "Old Fisherman's Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-black-prospectors-hat",
+   "section": "looted",
+   "name": "Black Prospector's Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-prospectors-hat",
+   "section": "looted",
+   "name": "Prospector's Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-bottlecap-sunglasses",
+   "section": "looted",
+   "name": "Bottlecap Sunglasses",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-cop-cap",
+   "section": "looted",
+   "name": "Cop Cap",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-hat-brown",
+   "section": "looted",
+   "name": "Asylum Worker Hat Brown",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-hat-blue",
+   "section": "looted",
+   "name": "Asylum Worker Hat Blue",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-hat-pink",
+   "section": "looted",
+   "name": "Asylum Worker Hat Pink",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-hat-white-dirty",
+   "section": "looted",
+   "name": "Asylum Worker Hat White Dirty",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-hat-weathered",
+   "section": "looted",
+   "name": "Asylum Worker Hat Weathered",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-hat-white",
+   "section": "looted",
+   "name": "Asylum Worker Hat White",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-hat-green",
+   "section": "looted",
+   "name": "Asylum Worker Hat Green",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-hat-red",
+   "section": "looted",
+   "name": "Asylum Worker Hat Red",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-hat-yellow",
+   "section": "looted",
+   "name": "Asylum Worker Hat Yellow",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-asylum-worker-hat-forrest",
+   "section": "looted",
+   "name": "Asylum Worker Hat Forrest",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-fireman-helmet",
+   "section": "looted",
+   "name": "Fireman Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-miner-hat-clean",
+   "section": "looted",
+   "name": "Miner Hat Clean",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-miner-hat",
+   "section": "looted",
+   "name": "Miner Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-clown-hat",
+   "section": "looted",
+   "name": "Clown Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-ranger-hat-clean",
+   "section": "looted",
+   "name": "Ranger Hat Clean",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-ranger-hat",
+   "section": "looted",
+   "name": "Ranger Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-ritual-mask",
+   "section": "looted",
+   "name": "Ritual Mask",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-steel-worker-hat",
+   "section": "looted",
+   "name": "Steel Worker Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-steel-worker-hat-clean",
+   "section": "looted",
+   "name": "Steel Worker Hat Clean",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-fasnacht-goblin-mask",
+   "section": "looted",
+   "name": "Fasnacht Goblin Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-dirty-enclave-officer-hat",
+   "section": "looted",
+   "name": "Dirty Enclave Officer Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-enclave-officer-hat",
+   "section": "looted",
+   "name": "Enclave Officer Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-forest-scout-armor-mask",
+   "section": "looted",
+   "name": "Forest Scout Armor Mask",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-urban-scout-armor-mask",
+   "section": "looted",
+   "name": "Urban Scout Armor Mask",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-fasnacht-skull-mask",
+   "section": "looted",
+   "name": "Fasnacht Skull Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-man-mask",
+   "section": "looted",
+   "name": "Fasnacht Man Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-jester-mask",
+   "section": "looted",
+   "name": "Fasnacht Jester Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-witch-mask",
+   "section": "looted",
+   "name": "Fasnacht Witch Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-soldier-mask",
+   "section": "looted",
+   "name": "Fasnacht Soldier Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-owl-mask",
+   "section": "looted",
+   "name": "Fasnacht Owl Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-toothy-man-mask",
+   "section": "looted",
+   "name": "Fasnacht Toothy Man Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-giant-mask",
+   "section": "looted",
+   "name": "Fasnacht Giant Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-monster-mask",
+   "section": "looted",
+   "name": "Monster Mask",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-skiing-outfit-hat",
+   "section": "looted",
+   "name": "Skiing Outfit Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-skiing-outfit-hat-clean",
+   "section": "looted",
+   "name": "Skiing Outfit Hat Clean",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-spacesuit-helmet",
+   "section": "looted",
+   "name": "Spacesuit Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-clean-spacesuit-helmet",
+   "section": "looted",
+   "name": "Clean Spacesuit Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-campaign-hat",
+   "section": "looted",
+   "name": "Campaign Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-fire-breather-helmet",
+   "section": "looted",
+   "name": "Fire Breather Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-mr-fuzzy-mining-helmet",
+   "section": "looted",
+   "name": "Mr. Fuzzy Mining Helmet",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-tin-foil-hat",
+   "section": "looted",
+   "name": "Tin Foil Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-beer-hat",
+   "section": "looted",
+   "name": "Beer Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-vtu-baseball-cap",
+   "section": "looted",
+   "name": "VTU Baseball Cap",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-responder-fireman-helmet",
+   "section": "looted",
+   "name": "Responder Fireman Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-white-hard-hat",
+   "section": "looted",
+   "name": "White Hard Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-red-hard-hat",
+   "section": "looted",
+   "name": "Red Hard Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-mr-fuzzy-teal-hard-hat",
+   "section": "looted",
+   "name": "Mr. Fuzzy Teal Hard Hat",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-black-hard-hat",
+   "section": "looted",
+   "name": "Black Hard Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-pink-hard-hat",
+   "section": "looted",
+   "name": "Pink Hard Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-orange-hard-hat",
+   "section": "looted",
+   "name": "Orange Hard Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-blue-hard-hat",
+   "section": "looted",
+   "name": "Blue Hard Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-mr-fuzzy-yellow-hard-hat",
+   "section": "looted",
+   "name": "Mr. Fuzzy Yellow Hard Hat",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-grey-hard-hat",
+   "section": "looted",
+   "name": "Grey Hard Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-mr-fuzzy-red-hard-hat",
+   "section": "looted",
+   "name": "Mr. Fuzzy Red Hard Hat",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-fasnacht-winter-man-mask",
+   "section": "looted",
+   "name": "Fasnacht Winter Man Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-sun-mask",
+   "section": "looted",
+   "name": "Fasnacht Sun Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-beret",
+   "section": "looted",
+   "name": "Fasnacht Beret",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-tyrolean-hat",
+   "section": "looted",
+   "name": "Fasnacht Tyrolean Hat",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-grillmasters-hat",
+   "section": "looted",
+   "name": "Grillmaster's Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-bloody-chef-hat",
+   "section": "looted",
+   "name": "Bloody Chef Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-radicals-face-mask",
+   "section": "looted",
+   "name": "Radicals Face Mask",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-blue-ridge-caravan-gas-mask",
+   "section": "looted",
+   "name": "Blue Ridge Caravan Gas Mask",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-fasnacht-raven-mask",
+   "section": "looted",
+   "name": "Fasnacht Raven Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-deathclaw-mask",
+   "section": "looted",
+   "name": "Fasnacht Deathclaw Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-crazy-guy-mask",
+   "section": "looted",
+   "name": "Fasnacht Crazy Guy Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-reclaimed-deep-mining-gas-mask",
+   "section": "looted",
+   "name": "Reclaimed Deep Mining Gas Mask",
+   "categories": [
+    "event"
+   ]
+  },
+  {
+   "id": "la-deathclaw-hunter-hat",
+   "section": "looted",
+   "name": "Deathclaw Hunter Hat",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-fasnacht-buffoon-mask",
+   "section": "looted",
+   "name": "Fasnacht Buffoon Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-demon-mask",
+   "section": "looted",
+   "name": "Fasnacht Demon Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-brahmin-mask",
+   "section": "looted",
+   "name": "Fasnacht Brahmin Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-cultist-elder-helmet",
+   "section": "looted",
+   "name": "Cultist Elder Helmet",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-cultist-high-priest-hood",
+   "section": "looted",
+   "name": "Cultist High Priest Hood",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-fasnacht-loon-mask",
+   "section": "looted",
+   "name": "Fasnacht Loon Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-hag-mask",
+   "section": "looted",
+   "name": "Fasnacht Hag Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-fiend-mask",
+   "section": "looted",
+   "name": "Fasnacht Fiend Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-wasteland-rags-hood",
+   "section": "looted",
+   "name": "Wasteland Rags Hood",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-fasnacht-scorchbeast-mask",
+   "section": "looted",
+   "name": "Fasnacht Scorchbeast Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-scorchbeast-queen-mask",
+   "section": "looted",
+   "name": "Fasnacht Scorchbeast Queen Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-honey-bee-mask",
+   "section": "looted",
+   "name": "Fasnacht Honey Bee Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-blue-devil-mask",
+   "section": "looted",
+   "name": "Fasnacht Blue Devil Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-pig-mask",
+   "section": "looted",
+   "name": "Fasnacht Pig Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-scorchbeast-queen-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Scorchbeast Queen Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-scorchbeast-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Scorchbeast Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-blue-devil-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Blue Devil Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-honey-bee-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Honey Bee Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-pig-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Pig Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-robot-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Robot Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-unicorn-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Unicorn Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-alien-mask",
+   "section": "looted",
+   "name": "Fasnacht Alien Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-alien-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Alien Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-minotaur-mask",
+   "section": "looted",
+   "name": "Fasnacht Minotaur Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-unicorn-mask",
+   "section": "looted",
+   "name": "Fasnacht Unicorn Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-turkey-mask",
+   "section": "looted",
+   "name": "Fasnacht Turkey Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-turkey-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Turkey Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-minotaur-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Minotaur Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-robot-mask",
+   "section": "looted",
+   "name": "Fasnacht Robot Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-veggie-man-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Veggie Man Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-abe-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Abe Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-bigfoot-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Bigfoot Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-bigfoot-mask",
+   "section": "looted",
+   "name": "Fasnacht Bigfoot Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-jackalope-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Jackalope Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-jackalope-mask",
+   "section": "looted",
+   "name": "Fasnacht Jackalope Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-corn-cob-mask",
+   "section": "looted",
+   "name": "Fasnacht Corn Cob Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-sun-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Sun Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-buffoon-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Buffoon Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-owl-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Owl Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-skull-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Skull Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-corn-cob-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Corn Cob Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-pitman",
+   "section": "looted",
+   "name": "Fasnacht Glowing Pitman",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-pitman",
+   "section": "looted",
+   "name": "Fasnacht Pitman",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-brat-boy-mask",
+   "section": "looted",
+   "name": "Fasnacht Brat Boy Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-fasnacht-glowing-red-hot-mask",
+   "section": "looted",
+   "name": "Fasnacht Glowing Red Hot Mask",
+   "categories": [
+    "fasnacht"
+   ]
+  },
+  {
+   "id": "la-clean-fasnacht-pitman",
+   "section": "looted",
+   "name": "Clean Fasnacht Pitman",
+   "categories": [
+    "fasnacht"
+   ]
+  }
+ ]
+}

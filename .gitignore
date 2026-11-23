@@ -1,5 +1,11 @@
 node_modules/
 .wrangler/
+.wrangler-*.toml
 .dev.vars
+wrangler.private.toml
+seed/seed.sql
+seed/data/
+shots/
+private/
 .DS_Store
 *.log

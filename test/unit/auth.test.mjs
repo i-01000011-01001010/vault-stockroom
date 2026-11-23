@@ -1,7 +1,7 @@
 // Run with: node --test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { requireAdmin, requireSameOrigin } from "../src/auth.js";
+import { requireAdmin, requireSameOrigin } from "../../src/auth.js";
 
 const TEAM = "myteam.cloudflareaccess.com";
 const AUD = "aud-tag-123";

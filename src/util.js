@@ -44,9 +44,9 @@ export function flag(value) {
   return value === true || value === 1 || value === "1" ? 1 : 0;
 }
 
-export function count(value, label = "Quantity") {
+export function count(value, label = "Quantity", max = 9999) {
   const n = Number(value);
-  if (!Number.isInteger(n) || n < 0 || n > 9999) throw new HttpError(400, `${label} must be a whole number from 0 to 9999.`);
+  if (!Number.isInteger(n) || n < 0 || n > max) throw new HttpError(400, `${label} must be a whole number from 0 to ${max}.`);
   return n;
 }
 

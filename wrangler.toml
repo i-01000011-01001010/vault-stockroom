@@ -1,12 +1,13 @@
+# Generic settings, safe to publish. Your real ids, domains and emails do NOT go in this file.
+# Put them in wrangler.private.toml (git-ignored). Copy wrangler.private.example.toml to start.
+#
+# Deploy with:  npm run deploy:live   (reads wrangler.private.toml, section [env.live])
+#               npm run deploy:demo   (reads wrangler.private.toml, section [env.demo])
+# Plain `wrangler dev` uses this file and a local database, no account needed.
+
 name = "vault-stockroom"
 main = "src/index.js"
 compatibility_date = "2026-08-01"
-
-# Optional: attach your own domain once it is set up in Cloudflare, otherwise
-# you get a *.workers.dev address on first deploy.
-# routes = [
-#   { pattern = "stockroom.yourdomain.com", custom_domain = true }
-# ]
 
 # Static site files. Requests under /api/ always run the Worker first.
 [assets]
@@ -14,16 +15,16 @@ directory = "./public"
 binding = "ASSETS"
 run_worker_first = ["/api/*"]
 
-# D1 database. Create it once with:
-#   npx wrangler d1 create vault-stockroom
-# then paste the database_id it prints below.
+# The database. The all-zero id is a placeholder, the real one goes in wrangler.private.toml.
 [[d1_databases]]
 binding = "DB"
 database_name = "vault-stockroom"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
 
-# Admin login runs through Cloudflare Access (see README). Fill these in after
-# you create the Access application. Leave empty and the admin stays locked.
+# Admin login runs through Cloudflare Access. Real values go in wrangler.private.toml.
+# Left empty, the admin stays locked (outside local dev).
 [vars]
-ACCESS_TEAM_DOMAIN = ""   # e.g. yourteam.cloudflareaccess.com
-ACCESS_AUD = ""           # Application Audience (AUD) tag from the Access application
-ADMIN_EMAILS = ""         # optional extra lock, comma separated emails allowed as admin
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
+ADMIN_EMAILS = ""

@@ -4,6 +4,7 @@
 // If Access is not configured, every admin request is refused (fail closed).
 
 import { HttpError } from "./util.js";
+import { isDemo } from "./demo.js";
 
 const JWKS_TTL_MS = 60 * 60 * 1000;
 let jwksCache = { team: "", at: 0, keys: [] };
@@ -68,6 +69,9 @@ async function verifySignature(token, team) {
 /** Returns { email } for a verified admin, or throws an HttpError. */
 export async function requireAdmin(request, env) {
   const url = new URL(request.url);
+
+  // A demo deployment is read-only and holds only sample data, so its admin needs no login.
+  if (isDemo(env)) return { email: "demo@example.test" };
 
   // Local development only: wrangler dev on this machine, with DEV_ADMIN=1 in .dev.vars.
   if (env.DEV_ADMIN === "1" && (url.hostname === "localhost" || url.hostname === "127.0.0.1")) {

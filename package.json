@@ -5,11 +5,14 @@
   "description": "A self-hosted trade and collection board for Fallout 76 players.",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy && npm run db:migrate:remote",
+    "deploy:live": "wrangler d1 migrations apply DB --remote -c wrangler.private.toml --env live && wrangler deploy -c wrangler.private.toml --env live",
+    "deploy:demo": "wrangler d1 migrations apply DB --remote -c wrangler.private.toml --env demo && wrangler deploy -c wrangler.private.toml --env demo",
+    "demo:reset": "wrangler d1 migrations apply DB --remote -c wrangler.private.toml --env demo && wrangler d1 execute DB --remote -c wrangler.private.toml --env demo --file seed/demo.sql",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
-    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
     "catalog:seed": "node scripts/gen-seed.mjs",
-    "test": "node --test test/auth.test.mjs"
+    "mods:seed": "node scripts/gen-mods-seed.mjs",
+    "test:unit": "node --test \"test/unit/*.test.mjs\"",
+    "test": "node --test \"test/unit/*.test.mjs\""
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

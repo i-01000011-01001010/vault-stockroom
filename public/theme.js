@@ -13,6 +13,7 @@
   var DEFAULT_THEME = "auto";
   var THEME_KEY = "vs_theme";
   var FX_KEY = "vs_crt_fx";
+  var SITE_KEY = "vs_site_theme"; // the owner's default, remembered so the next visit paints right away
 
   var THEMES = [
     { id: "auto", label: "Auto (clean)", family: "clean" },
@@ -46,7 +47,7 @@
     return theme;
   }
 
-  var current = apply(read(THEME_KEY) || DEFAULT_THEME);
+  var current = apply(read(THEME_KEY) || read(SITE_KEY) || DEFAULT_THEME);
 
   if (darkQuery && darkQuery.addEventListener) {
     darkQuery.addEventListener("change", function () {
@@ -105,6 +106,17 @@
 
   window.VS_THEME = {
     family: function () { return document.documentElement.getAttribute("data-family"); },
+    // The owner's chosen look for guests. A visitor who picked a theme themselves keeps their own.
+    setSiteDefault: function (id) {
+      var t = find(id) ? id : DEFAULT_THEME;
+      write(SITE_KEY, t);
+      if (read(THEME_KEY)) return;
+      current = apply(t);
+      var sel = document.getElementById("themeSelect");
+      if (sel) sel.value = current.id;
+      var fxl = document.querySelector(".theme-fx");
+      if (fxl) fxl.style.display = current.family === "terminal" ? "" : "none";
+    },
   };
 
   document.addEventListener("DOMContentLoaded", function () {

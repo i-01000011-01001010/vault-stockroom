@@ -1,0 +1,50 @@
+# Copy this file to wrangler.private.toml and fill it in. wrangler.private.toml is git-ignored, so
+# your real ids, domains and emails never reach the public repo. This example holds placeholders only.
+#
+# Cloudflare reads each [env.*] section on its own. It does not inherit bindings from the top, so
+# every section repeats the assets, database, vars and so on.
+
+name = "vault-stockroom"
+main = "src/index.js"
+compatibility_date = "2026-08-01"
+
+# ---- Your real site -------------------------------------------------------------------------
+[env.live]
+name = "your-worker-name"
+routes = [{ pattern = "stockroom.example.com", custom_domain = true }]
+
+[env.live.assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[env.live.d1_databases]]
+binding = "DB"
+database_name = "your-database-name"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[env.live.vars]
+ACCESS_TEAM_DOMAIN = "yourteam.cloudflareaccess.com"
+ACCESS_AUD = "paste-the-application-audience-tag"
+ADMIN_EMAILS = "you@example.com"
+
+# ---- The public read-only demo --------------------------------------------------------------
+# Its own database, never your real one. DEMO_MODE=1 makes it read only.
+[env.demo]
+name = "vault-stockroom-demo"
+routes = [{ pattern = "demo.example.com", custom_domain = true }]
+
+[env.demo.assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[env.demo.d1_databases]]
+binding = "DB"
+database_name = "vault-stockroom-demo"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[env.demo.vars]
+DEMO_MODE = "1"

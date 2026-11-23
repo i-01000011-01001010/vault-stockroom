@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "2026.11.15",
+ "version": "2026.11.16.2",
  "aliases": {
   "m1-weightless": "m1-heavyweight"
  },
@@ -3731,6 +3731,241 @@
    "id": "ua-vaulttec-university-jumpsuit",
    "section": "underarmor",
    "name": "Vault-Tec University Jumpsuit"
+  },
+  {
+   "id": "ap-apocalyptic-farmer-headwear",
+   "section": "apparel",
+   "name": "Apocalyptic Farmer Headwear"
+  },
+  {
+   "id": "ap-apocalyptic-farmer-outfit",
+   "section": "apparel",
+   "name": "Apocalyptic Farmer Outfit"
+  },
+  {
+   "id": "ap-arctic-marine-armor-helmet",
+   "section": "apparel",
+   "name": "Arctic Marine Armor Helmet"
+  },
+  {
+   "id": "ap-brotherhood-civvies",
+   "section": "apparel",
+   "name": "Brotherhood Civvies"
+  },
+  {
+   "id": "ap-brotherhood-recon-helmet",
+   "section": "apparel",
+   "name": "Brotherhood Recon Helmet"
+  },
+  {
+   "id": "ap-centurion-helmet",
+   "section": "apparel",
+   "name": "Centurion Helmet"
+  },
+  {
+   "id": "ap-chinese-stealth-helmet",
+   "section": "apparel",
+   "name": "Chinese Stealth Helmet"
+  },
+  {
+   "id": "ap-civil-engineer-armor-helmet",
+   "section": "apparel",
+   "name": "Civil Engineer Armor Helmet"
+  },
+  {
+   "id": "ap-enforcers-outfit",
+   "section": "apparel",
+   "name": "Enforcer's Outfit"
+  },
+  {
+   "id": "ap-ghillie-suit",
+   "section": "apparel",
+   "name": "Ghillie Suit"
+  },
+  {
+   "id": "ap-ghillie-suit-hood",
+   "section": "apparel",
+   "name": "Ghillie Suit Hood"
+  },
+  {
+   "id": "ap-gladiator-mask",
+   "section": "apparel",
+   "name": "Gladiator Mask"
+  },
+  {
+   "id": "ap-makeshift-ronin-helmet",
+   "section": "apparel",
+   "name": "Makeshift Ronin Helmet"
+  },
+  {
+   "id": "ap-mercenary-outfit",
+   "section": "apparel",
+   "name": "Mercenary Outfit"
+  },
+  {
+   "id": "ap-muni-drudger-outfit",
+   "section": "apparel",
+   "name": "Muni Drudger Outfit"
+  },
+  {
+   "id": "ap-muni-operator-outfit",
+   "section": "apparel",
+   "name": "Muni Operator Outfit"
+  },
+  {
+   "id": "ap-muni-worker-outfit",
+   "section": "apparel",
+   "name": "Muni Worker Outfit"
+  },
+  {
+   "id": "ap-nuclear-winter-beanie",
+   "section": "apparel",
+   "name": "Nuclear Winter Beanie"
+  },
+  {
+   "id": "ap-nuclear-winter-letterman-jacket",
+   "section": "apparel",
+   "name": "Nuclear Winter Letterman Jacket"
+  },
+  {
+   "id": "ap-nuka-world-cowboy-duster",
+   "section": "apparel",
+   "name": "Nuka-World Cowboy Duster"
+  },
+  {
+   "id": "ap-pint-sized-phantom-outfit",
+   "section": "apparel",
+   "name": "Pint-Sized Phantom Outfit"
+  },
+  {
+   "id": "ap-pint-sized-slasher-hat-blue",
+   "section": "apparel",
+   "name": "Pint-Sized Slasher Hat - Blue"
+  },
+  {
+   "id": "ap-pint-sized-slasher-hat-green",
+   "section": "apparel",
+   "name": "Pint-Sized Slasher Hat - Green"
+  },
+  {
+   "id": "ap-pint-sized-slasher-hat-orange",
+   "section": "apparel",
+   "name": "Pint-Sized Slasher Hat - Orange"
+  },
+  {
+   "id": "ap-pint-sized-slasher-hat-red",
+   "section": "apparel",
+   "name": "Pint-Sized Slasher Hat - Red"
+  },
+  {
+   "id": "ap-responders-padded-jacket",
+   "section": "apparel",
+   "name": "Responders' Padded Jacket"
+  },
+  {
+   "id": "ap-saltwater-taffy-outfit",
+   "section": "apparel",
+   "name": "Saltwater Taffy Outfit"
+  },
+  {
+   "id": "ap-seasoned-survivor-outfit",
+   "section": "apparel",
+   "name": "Seasoned Survivor Outfit"
+  },
+  {
+   "id": "ap-secret-service-helmet",
+   "section": "apparel",
+   "name": "Secret Service Helmet"
+  },
+  {
+   "id": "ap-shenandoah-t-shirt-and-jeans",
+   "section": "apparel",
+   "name": "Shenandoah T-Shirt and Jeans"
+  },
+  {
+   "id": "ap-snake-wrangler-hat",
+   "section": "apparel",
+   "name": "Snake Wrangler Hat"
+  },
+  {
+   "id": "ap-snake-wrangler-outfit",
+   "section": "apparel",
+   "name": "Snake Wrangler Outfit"
+  },
+  {
+   "id": "ap-socialite-outfit",
+   "section": "apparel",
+   "name": "Socialite Outfit"
+  },
+  {
+   "id": "ap-sunburst-sequin-dress",
+   "section": "apparel",
+   "name": "Sunburst Sequin Dress"
+  },
+  {
+   "id": "ap-tinkerers-overalls",
+   "section": "apparel",
+   "name": "Tinkerer's Overalls"
+  },
+  {
+   "id": "ap-trench-runners-coat",
+   "section": "apparel",
+   "name": "Trench Runner's Coat"
+  },
+  {
+   "id": "ap-trench-runners-hood",
+   "section": "apparel",
+   "name": "Trench Runner's Hood"
+  },
+  {
+   "id": "ap-trucker-uniform",
+   "section": "apparel",
+   "name": "Trucker Uniform"
+  },
+  {
+   "id": "ap-union-helmet",
+   "section": "apparel",
+   "name": "Union Helmet"
+  },
+  {
+   "id": "ap-veras-outfit",
+   "section": "apparel",
+   "name": "Vera's Outfit"
+  },
+  {
+   "id": "ap-deputys-hat",
+   "section": "apparel",
+   "name": "Deputy's Hat"
+  },
+  {
+   "id": "ap-sheriffs-hat",
+   "section": "apparel",
+   "name": "Sheriff's Hat"
+  },
+  {
+   "id": "ap-nuka-world-cowboy-hat",
+   "section": "apparel",
+   "name": "Nuka-World Cowboy Hat"
+  },
+  {
+   "id": "ap-tinkerers-goggles",
+   "section": "apparel",
+   "name": "Tinkerer's Goggles"
+  },
+  {
+   "id": "ap-rust-raider-light-outfit",
+   "section": "apparel",
+   "name": "Rust Raider Light Outfit"
+  },
+  {
+   "id": "ap-rust-raider-medium-outfit",
+   "section": "apparel",
+   "name": "Rust Raider Medium Outfit"
+  },
+  {
+   "id": "ap-rust-raider-heavy-outfit",
+   "section": "apparel",
+   "name": "Rust Raider Heavy Outfit"
   }
  ]
 }
