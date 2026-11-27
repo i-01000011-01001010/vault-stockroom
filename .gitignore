@@ -9,3 +9,5 @@ shots/
 private/
 .DS_Store
 *.log
+Claude outputs/
+Thumbs.db

@@ -87,7 +87,7 @@ npm run dev
 
 ## Free plan limits
 
-The public page reads one cached row, so visitors cost almost nothing against the database. Cloudflare's free plan stops serving a site if its daily quota runs out, so keep an eye on the dashboard if you share the link widely.
+Visitors read one cached copy of the public data, so they cost almost nothing against the database. Saving in the admin only marks that copy as out of date, and it is rebuilt once on the next visit, so a busy admin session stays cheap too. Cloudflare's free plan stops serving a site if its daily quota runs out, so keep an eye on the dashboard if you share the link widely.
 
 ## Credits and license
 
