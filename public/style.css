@@ -558,7 +558,7 @@ body:has(.cart-bar.visible) .demo-badge { bottom: 76px; }
 }
 
 /* Item info chips (tradable, where it comes from) sit in the same row as the other badges. */
-.info-chips { display: inline-flex; gap: 2px; min-width: 54px; justify-content: flex-end; }
+.info-chips { display: inline-flex; gap: 2px; }
 .item-from { font-style: italic; }
 
 
@@ -603,7 +603,7 @@ body:has(.cart-bar.visible) .demo-badge { bottom: 76px; }
 .ichip { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; color: var(--dim); border-radius: 50%; }
 .ichip.on { color: var(--accent); }
 .ichip.warn { color: var(--danger); }
-.info-chips { display: inline-flex; gap: 2px; min-width: 54px; justify-content: flex-end; }
+.info-chips { display: inline-flex; gap: 2px; }
 .qty-label { display: inline-flex; align-items: center; gap: 4px; color: var(--dim); }
 .badge.meta { opacity: .75; }
 
@@ -658,4 +658,8 @@ body:has(.cart-bar.visible) .demo-badge { bottom: 76px; }
 .slot { display: inline-block; width: 32px; height: 32px; flex: none; }
 .slot.mods-slot, .ibtn.mods-slot { width: 58px; min-width: 58px; }
 .ibtn.mods-slot { justify-content: center; }
-@media (max-width: 720px) { .arow .badges { grid-column: 1 / -1; justify-content: flex-end; flex-wrap: nowrap; gap: 4px; } .arow .info-chips { min-width: 50px; } }
+@media (max-width: 720px) { .arow .badges { grid-column: 1 / -1; justify-content: flex-end; flex-wrap: nowrap; gap: 4px; } }
+
+.nm-chips { display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; vertical-align: middle; }
+.nm-chips:empty { display: none; }
+.nm-chips .ichip { width: 22px; height: 22px; }

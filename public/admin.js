@@ -304,6 +304,9 @@
     if (it.tier) meta.push(it.tier + "-star");
     if (it.appliesTo) meta.push(it.appliesTo.map((a) => ({ weapon: "W", armor: "A", powerArmor: "PA" }[a] || a)).join("/"));
     const nm = el("div", { class: "nm", text: it.name });
+    // Status icons (plan known, tradable, where it comes from) sit right after the name, so the buttons keep a tidy column.
+    const statusChips = el("span", { class: "nm-chips" });
+    nm.append(statusChips);
     if (it.material) nm.append(el("small", { text: it.material }));
     nm.append(sum);
     const badges = el("div", { class: "badges" }, warn);
@@ -396,12 +399,11 @@
       SYNCS.add(cftSync);
       badges.append(el("label", { class: "ctog", "data-tip": "Craft for trade: offer " + teaches.map((c) => c.name).join(", ") + " once you know this plan", "data-tip-pos": "end" }, cft, window.vsIcon("offer", 17)));
     }
-    if (!teaches.length && !linkedPlan) badges.append(el("span", { class: "slot" }));
     if (linkedPlan) {
       const pb = el("span", { class: "ichip", tabindex: "0" }, window.vsIcon("learned", 16));
       const pbSync = () => { const k = effective(it).learned; pb.classList.toggle("on", k); const t = (k ? "Plan known: " : "Plan not known yet: ") + linkedPlan.name; pb.setAttribute("data-tip", t); pb.setAttribute("aria-label", t); };
       pbSync(); SYNCS.add(pbSync);
-      badges.append(pb);
+      statusChips.append(pb);
     }
 
     // Links: which plan teaches a craftable, and which weapon a unique is a version of.
@@ -415,13 +417,13 @@
         wrap.append(lp);
       });
       badges.append(lb);
-    } else badges.append(el("span", { class: "slot" }));
+    }
 
     // Info: tradable and where it comes from. The chips show what is set, and the button opens the panel.
     const infoChips = el("span", { class: "info-chips" });
     const drawChips = () => {
       infoChips.textContent = "";
-      const chip = (icon, tip, cls) => infoChips.append(el("span", { class: "ichip " + (cls || ""), "data-tip": tip, "data-tip-pos": "end", tabindex: "0", "aria-label": tip }, window.vsIcon(icon, 16)));
+      const chip = (icon, tip, cls) => infoChips.append(el("span", { class: "ichip " + (cls || ""), "data-tip": tip, "data-tip-pos": "start", tabindex: "0", "aria-label": tip }, window.vsIcon(icon, 16)));
       if (it.tradable === false) chip("notrade", plan ? "The item this plan crafts cannot be traded" : "Not tradable. Hidden from visitors", "warn");
       else if (it.tradable === true) chip("tradable", plan ? "The item this plan crafts can be traded" : "Confirmed tradable", "on");
       if (it.from) chip(it.from, "From: " + (FROM_LABELS[it.from] || it.from).toLowerCase() + (it.fromNote ? ". " + it.fromNote : ""));
@@ -434,7 +436,8 @@
       ip = infoPanel(it, drawChips);
       wrap.append(ip);
     });
-    badges.append(infoChips, infoBtn);
+    statusChips.append(infoChips);
+    badges.append(infoBtn);
     if (it.source === "custom") badges.append(el("span", { class: "badge custom", text: "CUSTOM" }));
     // Delete takes two confirmations. Saying no at either one stops there.
     badges.append(Object.assign(ibtn("trash", "Delete this item", "danger"), { onclick: async () => {
@@ -444,7 +447,11 @@
         catch (e) { say(e.message, true); }
       } }));
     wrap.prepend(row);
-    if (!(DATA.gearMods && DATA.gearMods[it.id])) { badges.append(el("span", { class: "slot mods-slot" })); return wrap; }
+    if (!(DATA.gearMods && DATA.gearMods[it.id])) {
+      // Weapons and armor keep an empty spot where the mods button would be, so their buttons line up.
+      if (DATA.items.some((x) => x.section === it.section && DATA.gearMods && DATA.gearMods[x.id])) badges.append(el("span", { class: "slot mods-slot" }));
+      return wrap;
+    }
     const modsBtn = ibtn("mods", "Standard mods you have learned", "mods-slot");
     const modsCount = el("span", { class: "cnt" });
     modsBtn.append(modsCount);
