@@ -82,14 +82,16 @@ function onSelectToggle(item, checked) {
   updateCartBar();
 }
 
-function sectionHead(idx, title, avail, total, label) {
+function sectionHead(idx, title, avail, total, label, sec) {
   const head = document.createElement("summary");
   head.className = "section-head";
   const chev = document.createElement("span"); chev.className = "chev"; chev.setAttribute("aria-hidden", "true");
   const i = document.createElement("span"); i.className = "idx"; i.textContent = String(idx).padStart(2, "0");
   const t = document.createElement("span"); t.className = "section-title"; t.textContent = title.toUpperCase();
+  const ico = document.createElement("span"); ico.className = "sec-ico"; ico.setAttribute("aria-hidden", "true");
+  if (sec && window.vsSectionIcon) ico.appendChild(window.vsSectionIcon(sec, 22));
   const c = document.createElement("span"); c.className = "section-count"; c.textContent = label || (avail + " / " + total + " AVAILABLE");
-  head.append(chev, i, t, c);
+  head.append(chev, i, ico, t, c);
   return head;
 }
 
@@ -132,12 +134,13 @@ function renderCatalog() {
     section.id = "sec-" + sec.id;
     section.dataset.sec = sec.id;
     section.dataset.title = sec.title;
+    section.dataset.kind = sec.kind || "";
     section.open = searching || !COLLAPSED.has(sec.id);
 
     if (sec.id === "mods") {
       const byTier = { "1": [], "2": [], "3": [], "4": [] };
       for (const it of list) if (byTier[it.tier]) byTier[it.tier].push({ ...it, appliesTo: it.appliesTo || [] });
-      section.appendChild(sectionHead(++idx, sec.title, avail, list.length, tag(avail, list.length, matchCount(list))));
+      section.appendChild(sectionHead(++idx, sec.title, avail, list.length, tag(avail, list.length, matchCount(list)), sec));
       if (STATE.site.modsNote) {
         const p = document.createElement("p");
         p.className = "note";
@@ -160,7 +163,7 @@ function renderCatalog() {
         renderModSection(div, byTier, { ...opts, modType: mt.type });
       }
     } else if (sec.id === "weapons") {
-      section.appendChild(sectionHead(++idx, sec.title, avail, list.length, tag(avail, list.length, matchCount(list))));
+      section.appendChild(sectionHead(++idx, sec.title, avail, list.length, tag(avail, list.length, matchCount(list)), sec));
       for (const cat of WEAPON_CATEGORIES) {
         const counts = categoryCount(list, cat.key);
         if (counts.total === 0 || (counts.available === 0 && !show)) continue;
@@ -173,7 +176,7 @@ function renderCatalog() {
         renderItemGrid(grid, list.filter(it => (it.categories || []).includes(cat.key)), opts);
       }
     } else if (sec.kind === "plan") {
-      section.appendChild(sectionHead(++idx, sec.title, avail, list.length, tag(avail, list.length, matchCount(list))));
+      section.appendChild(sectionHead(++idx, sec.title, avail, list.length, tag(avail, list.length, matchCount(list)), sec));
       if (STATE.site.planNote) {
         const p = document.createElement("p");
         p.className = "note";
@@ -193,7 +196,7 @@ function renderCatalog() {
         renderItemGrid(grid, part, opts);
       }
     } else if (sec.kind === "stock") {
-      section.appendChild(sectionHead(++idx, sec.title, avail, list.length, tag(avail, list.length, matchCount(list))));
+      section.appendChild(sectionHead(++idx, sec.title, avail, list.length, tag(avail, list.length, matchCount(list)), sec));
       const known = new Set(STOCK_GROUPS.map(g => g.key));
       for (const grp of STOCK_GROUPS) {
         const part = list.filter(it => (known.has((it.categories || [])[0]) ? it.categories[0] : "other") === grp.key);
@@ -207,7 +210,7 @@ function renderCatalog() {
         renderItemGrid(grid, part, opts);
       }
     } else if (sec.kind === "loot") {
-      section.appendChild(sectionHead(++idx, sec.title, avail, list.length, tag(avail, list.length, matchCount(list))));
+      section.appendChild(sectionHead(++idx, sec.title, avail, list.length, tag(avail, list.length, matchCount(list)), sec));
       if (STATE.site.lootNote) {
         const p = document.createElement("p");
         p.className = "note";
@@ -226,7 +229,7 @@ function renderCatalog() {
         renderItemGrid(grid, part, opts);
       }
     } else {
-      section.appendChild(sectionHead(++idx, sec.title, avail, list.length, tag(avail, list.length, matchCount(list))));
+      section.appendChild(sectionHead(++idx, sec.title, avail, list.length, tag(avail, list.length, matchCount(list)), sec));
       const grid = document.createElement("div");
       grid.className = "item-grid";
       section.appendChild(grid);
@@ -306,7 +309,9 @@ function renderJump() {
   select.appendChild(first);
   for (const d of list) {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "jump-pill"; b.textContent = d.dataset.title.toUpperCase();
+    b.type = "button"; b.className = "jump-pill";
+    if (window.vsSectionIcon) b.appendChild(window.vsSectionIcon({ id: d.dataset.sec, kind: d.dataset.kind }, 14));
+    b.appendChild(document.createTextNode(d.dataset.title.toUpperCase()));
     b.addEventListener("click", () => jumpTo(d.dataset.sec));
     nav.appendChild(b);
     const o = document.createElement("option");

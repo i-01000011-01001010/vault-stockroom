@@ -210,11 +210,21 @@ function buildItemNode(it, opts) {
     body.appendChild(mat);
   }
   // Where it comes from, when the owner has said, and a warning on a plan whose crafted item cannot be traded.
-  const fromText = [FROM_LABELS[it.from], it.fromNote].filter(Boolean).join(": ");
-  if (fromText || it.noTrade) {
+  if (it.from || it.fromNote || it.noTrade) {
     const from = document.createElement("span");
     from.className = "item-material item-from";
-    from.textContent = (it.noTrade ? "Crafted item cannot be traded. " : "") + fromText;
+    const chip = (icon, tip, cls) => {
+      const c = document.createElement("span");
+      c.className = "ichip " + (cls || "");
+      c.tabIndex = 0;
+      c.setAttribute("data-tip", tip);
+      c.setAttribute("aria-label", tip);
+      if (window.vsIcon) c.appendChild(window.vsIcon(icon, 15));
+      from.appendChild(c);
+    };
+    if (it.noTrade) chip("notrade", "The crafted item cannot be traded. Only the plan is tracked.", "warn");
+    if (it.from) chip(it.from, "Comes from: " + (FROM_LABELS[it.from] || "Other"));
+    if (it.fromNote) from.append(document.createTextNode(it.fromNote));
     body.appendChild(from);
   }
   div.appendChild(body);
@@ -245,8 +255,18 @@ function wrapWithGearMods(rowNode, it, opts) {
   const wrap = mk("div", "item-wrap");
   const top = mk("div", "item-top");
   top.appendChild(rowNode);
-  const btn = mk("button", "customize-btn", "CUSTOMIZE");
+  const btn = mk("button", "customize-btn");
   btn.type = "button";
+  const setBtn = (custom) => {
+    const tip = custom ? "Customized. Tap to change the level or mods." : "Customize: choose a level and mods";
+    btn.textContent = "";
+    if (window.vsIcon) btn.appendChild(window.vsIcon("custom", 16));
+    else btn.textContent = custom ? "CUSTOMIZED" : "CUSTOMIZE";
+    btn.setAttribute("data-tip", tip);
+    btn.setAttribute("data-tip-pos", "end");
+    btn.setAttribute("aria-label", tip);
+  };
+  setBtn(false);
   btn.setAttribute("aria-expanded", "false");
   top.appendChild(btn);
   wrap.appendChild(top);
@@ -322,7 +342,7 @@ function wrapWithGearMods(rowNode, it, opts) {
   function refresh() {
     const e = inCart();
     const custom = !!(e && ((e.mods && e.mods.length) || (e.level && e.level !== "MAX")));
-    btn.textContent = custom ? "CUSTOMIZED" : "CUSTOMIZE";
+    setBtn(custom);
     btn.classList.toggle("on", custom);
     note.hidden = !custom;
     if (custom) {

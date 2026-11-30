@@ -36,6 +36,38 @@
     return n;
   }
 
+  /* ---------------- Icons and hover text ---------------- */
+  // A small icon button. The text appears on hover, on keyboard focus and on a tap, and is also the spoken label.
+  function ibtn(icon, tip, cls) {
+    const b = el("button", { type: "button", class: "ibtn" + (cls ? " " + cls : ""), "data-tip": tip, "data-tip-pos": "end", "aria-label": tip });
+    b.append(window.vsIcon(icon, 17));
+    return b;
+  }
+  // A checkbox that looks like an icon. The real checkbox stays in place for keyboards and screen readers.
+  function itog(input, icon, tip, pos) {
+    const l = el("label", { class: "itog", "data-tip": tip, "data-tip-pos": pos || "" });
+    l.append(input, window.vsIcon(icon, 18));
+    return l;
+  }
+  // Help text that stays out of the way until asked for.
+  function help(text) {
+    const d = el("details", { class: "help" });
+    d.append(el("summary", null, window.vsIcon("help", 16), el("span", { text: "HOW THIS WORKS" })), el("p", { text }));
+    return d;
+  }
+  const HEAD_TIPS = {
+    learned: "Learned: you know how to make it", known: "Known: you know this plan", collected: "Collected: you own at least one",
+    offer: "Offering: visitors can see it and ask for it", want: "Wanted: shows on the public Wanted Board", item: "", plan: "",
+  };
+  function headRow(first, withWant) {
+    const cell = (k) => {
+      const c = el("span", { class: "hcell" });
+      if (k && HEAD_TIPS[k]) { c.setAttribute("data-tip", HEAD_TIPS[k]); c.setAttribute("tabindex", "0"); c.setAttribute("aria-label", HEAD_TIPS[k]); c.append(window.vsIcon(k === "known" || k === "collected" ? "learned" : k, 16)); }
+      return c;
+    };
+    return el("div", { class: "arow head" }, cell(first), cell("offer"), cell(withWant ? "want" : ""), el("span"), el("span"));
+  }
+
   function say(text, isErr) {
     const m = $("topMsg");
     m.textContent = text || "";
@@ -226,14 +258,18 @@
     const offering = el("input", { type: "checkbox", "aria-label": "Offering: " + it.name });
     learned.checked = cur.learned; offering.checked = cur.offering;
     const linkedPlan = it.planId ? ITEM_MAP.get(it.planId) : null;
-    if (linkedPlan) { learned.disabled = true; learned.title = "Known through its plan. Change it on the plan: " + linkedPlan.name; }
-    const warn = el("span", { class: "badge warn", text: stock ? "OFFERING, NONE IN STOCK" : "OFFERING, NOT LEARNED" });
+    if (linkedPlan) learned.disabled = true;
+    const warnText = stock ? "Offering, but none in stock" : "Offering, but not learned yet. Double check it.";
+    const warn = el("span", { class: "ichip warn", "data-tip": warnText, tabindex: "0", "aria-label": warnText }, window.vsIcon("alert", 16));
     const qty = stock ? el("input", { type: "number", min: "0", max: "9999", class: "qty-input", "aria-label": "Quantity in stock: " + it.name, title: "How many you have" }) : null;
     if (qty) qty.value = String(cur.qtyHave || 0);
     const wantBox = el("input", { type: bulk ? "number" : "checkbox", "aria-label": "Wanted: " + it.name });
     if (bulk) { wantBox.min = "0"; wantBox.max = "9999"; wantBox.className = "qty-input"; wantBox.value = String(cur.qtyWant || 0); }
     else wantBox.checked = cur.qtyWant > 0;
-    const wantLabel = el("label", { class: "qty-label want-label", title: bulk ? "How many you are looking for. They show on the public Wanted Board." : "Show this on the public Wanted Board. It works on things you already have too, for trade, for a friend or for your stock." }, "WANT ", wantBox);
+    // Counted items (stock) take a number; everything else is a star toggle in its own column.
+    const wantTip = bulk ? "How many you are looking for. They show on the public Wanted Board." : "Wanted: shows on the public Wanted Board. Works on things you already have too, for trade, for a friend or for your stock.";
+    const wantLabel = bulk ? el("label", { class: "qty-label want-label", "data-tip": wantTip, "data-tip-pos": "end" }, window.vsIcon("want", 15), wantBox) : null;
+    const wantTog = bulk ? el("span") : itog(wantBox, "want", wantTip);
     const sum = el("small", { class: "price-sum" });
     const sync = () => {
       const now = effective(it);
@@ -271,16 +307,20 @@
     if (it.material) nm.append(el("small", { text: it.material }));
     nm.append(sum);
     const badges = el("div", { class: "badges" }, warn);
-    if (qty) badges.append(el("label", { class: "qty-label" }, "QTY ", qty));
-    if (plan) badges.prepend(wantLabel); else badges.append(wantLabel);
-    if (meta.length) badges.append(el("span", { class: "badge", text: meta.join(" ") }));
+    if (qty) badges.append(el("label", { class: "qty-label", "data-tip": "How many you have", "data-tip-pos": "end" }, window.vsIcon("stock", 15), qty));
+    if (wantLabel) badges.append(wantLabel);
+    if (meta.length) badges.append(el("span", { class: "badge meta", text: meta.join(" ") }));
 
     // Price expectations open in a small panel under the row, so rows stay short on a phone.
-    const detailsBtn = el("button", { type: "button", class: "badge badge-btn", "aria-expanded": "false" });
+    const detailsBtn = ibtn("price", "What I want in return");
+    detailsBtn.setAttribute("aria-expanded", "false");
     const wrap = el("div", { class: "arow-wrap" });
-    const row = el("div", { class: "arow" }, bulk ? el("span") : learned, offering, nm, badges);
+    const learnTip = plan ? HEAD_TIPS.known : isLoot(it) ? HEAD_TIPS.collected : HEAD_TIPS.learned;
+    const row = el("div", { class: "arow" },
+      bulk ? el("span") : itog(learned, "learned", linkedPlan ? "Known through its plan. Change it on the plan: " + linkedPlan.name : learnTip, "start"),
+      itog(offering, "offer", HEAD_TIPS.offer), wantTog, nm, badges);
     let pricePanel = null;
-    const drawBtn = () => { const n = effective(it); detailsBtn.textContent = (n.priceLines.length || n.priceNote) ? "WHAT I WANT \u2022" : "WHAT I WANT"; };
+    const drawBtn = () => { const n = effective(it); detailsBtn.classList.toggle("set", !!(n.priceLines.length || n.priceNote)); };
     detailsBtn.addEventListener("click", () => {
       if (pricePanel) { pricePanel.remove(); pricePanel = null; detailsBtn.setAttribute("aria-expanded", "false"); return; }
       detailsBtn.setAttribute("aria-expanded", "true");
@@ -354,11 +394,12 @@
       cftSync();
       cft.addEventListener("change", () => { teaches.forEach((c) => setFlag(c, "offering", cft.checked)); refreshRows(); });
       SYNCS.add(cftSync);
-      badges.append(el("label", { class: "qty-label", title: "Offer " + teaches.map((c) => c.name).join(", ") + " for trade once you know this plan" }, "CRAFT FOR TRADE ", cft));
+      badges.append(el("label", { class: "ctog", "data-tip": "Craft for trade: offer " + teaches.map((c) => c.name).join(", ") + " once you know this plan", "data-tip-pos": "end" }, cft, window.vsIcon("offer", 17)));
     }
+    if (!teaches.length && !linkedPlan) badges.append(el("span", { class: "slot" }));
     if (linkedPlan) {
-      const pb = el("span", { class: "badge", title: linkedPlan.name });
-      const pbSync = () => { pb.textContent = effective(it).learned ? "PLAN KNOWN" : "PLAN NOT KNOWN"; };
+      const pb = el("span", { class: "ichip", tabindex: "0" }, window.vsIcon("learned", 16));
+      const pbSync = () => { const k = effective(it).learned; pb.classList.toggle("on", k); const t = (k ? "Plan known: " : "Plan not known yet: ") + linkedPlan.name; pb.setAttribute("data-tip", t); pb.setAttribute("aria-label", t); };
       pbSync(); SYNCS.add(pbSync);
       badges.append(pb);
     }
@@ -366,7 +407,7 @@
     // Links: which plan teaches a craftable, and which weapon a unique is a version of.
     const craftSec = DATA.sections.find((x) => x.id === it.section);
     if (craftSec && craftSec.kind === "craft") {
-      const lb = el("button", { type: "button", class: "badge badge-btn", text: linkedPlan ? "PLAN LINK" : "LINK PLAN" });
+      const lb = ibtn("link", linkedPlan ? "Linked to a plan. Change the link" : "Link to the plan that teaches it", linkedPlan ? "set" : "");
       let lp = null;
       lb.addEventListener("click", () => {
         if (lp) { lp.remove(); lp = null; return; }
@@ -374,18 +415,19 @@
         wrap.append(lp);
       });
       badges.append(lb);
-    }
+    } else badges.append(el("span", { class: "slot" }));
 
     // Info: tradable and where it comes from. The chips show what is set, and the button opens the panel.
     const infoChips = el("span", { class: "info-chips" });
     const drawChips = () => {
       infoChips.textContent = "";
-      if (it.tradable === false) infoChips.append(el("span", { class: "badge warn", text: plan ? "CRAFTED ITEM NOT TRADABLE" : "NOT TRADABLE", title: plan ? "The item this plan crafts cannot be traded" : "Hidden from visitors" }));
-      else if (it.tradable === true) infoChips.append(el("span", { class: "badge", text: "TRADABLE", title: "Confirmed tradable" }));
-      if (it.from) infoChips.append(el("span", { class: "badge", text: FROM_LABELS[it.from] || it.from.toUpperCase(), title: it.fromNote || "Where it comes from" }));
+      const chip = (icon, tip, cls) => infoChips.append(el("span", { class: "ichip " + (cls || ""), "data-tip": tip, "data-tip-pos": "end", tabindex: "0", "aria-label": tip }, window.vsIcon(icon, 16)));
+      if (it.tradable === false) chip("notrade", plan ? "The item this plan crafts cannot be traded" : "Not tradable. Hidden from visitors", "warn");
+      else if (it.tradable === true) chip("tradable", plan ? "The item this plan crafts can be traded" : "Confirmed tradable", "on");
+      if (it.from) chip(it.from, "From: " + (FROM_LABELS[it.from] || it.from).toLowerCase() + (it.fromNote ? ". " + it.fromNote : ""));
     };
     drawChips();
-    const infoBtn = el("button", { type: "button", class: "badge badge-btn", text: "INFO", title: "Tradable and where it comes from" });
+    const infoBtn = ibtn("info", "Tradable, and where it comes from");
     let ip = null;
     infoBtn.addEventListener("click", () => {
       if (ip) { ip.remove(); ip = null; return; }
@@ -395,27 +437,26 @@
     badges.append(infoChips, infoBtn);
     if (it.source === "custom") badges.append(el("span", { class: "badge custom", text: "CUSTOM" }));
     // Delete takes two confirmations. Saying no at either one stops there.
-    badges.append(el("button", {
-      type: "button", class: "badge badge-btn del-x", text: "\u2715", title: "Delete this item", "aria-label": "Delete " + it.name,
-      onclick: async () => {
+    badges.append(Object.assign(ibtn("trash", "Delete this item", "danger"), { onclick: async () => {
         if (!confirm("Delete \"" + it.name + "\"?")) return;
         if (!confirm("Are you sure? \"" + it.name + "\" will be removed" + (it.source === "custom" ? " for good." : " and hidden everywhere. You can restore it from the list at the bottom of this tab."))) return;
         try { await api("/api/admin/items/" + it.id, "DELETE"); dirty.delete(it.id); await reload(); render(); say("Deleted."); }
         catch (e) { say(e.message, true); }
-      },
-    }));
+      } }));
     wrap.prepend(row);
-    if (!(DATA.gearMods && DATA.gearMods[it.id])) return wrap;
-    const modsBtn = el("button", { type: "button", class: "badge badge-btn", text: "STANDARD MODS" });
+    if (!(DATA.gearMods && DATA.gearMods[it.id])) { badges.append(el("span", { class: "slot mods-slot" })); return wrap; }
+    const modsBtn = ibtn("mods", "Standard mods you have learned", "mods-slot");
+    const modsCount = el("span", { class: "cnt" });
+    modsBtn.append(modsCount);
     badges.append(modsBtn);
     let panel = null;
     modsBtn.addEventListener("click", () => {
       if (panel) { panel.remove(); panel = null; return; }
-      panel = modPanel(it, (n, total) => { modsBtn.textContent = "STANDARD MODS " + n + "/" + total; });
+      panel = modPanel(it, (n, total) => { modsCount.textContent = n + "/" + total; });
       wrap.append(panel);
     });
     const all = DATA.gearMods[it.id].flatMap((g) => g.mods);
-    modsBtn.textContent = "STANDARD MODS " + all.filter((m) => (m.pid && ITEM_MAP.get(m.pid) ? effective(ITEM_MAP.get(m.pid)).learned : m.k)).length + "/" + all.length;
+    modsCount.textContent = all.filter((m) => (m.pid && ITEM_MAP.get(m.pid) ? effective(ITEM_MAP.get(m.pid)).learned : m.k)).length + "/" + all.length;
     return wrap;
   }
 
@@ -489,7 +530,7 @@
     const planKnown = planAll.filter((i) => effective(i).learned).length;
     const planWanted = planAll.filter((i) => effective(i).qtyWant > 0).length;
 
-    root.append(el("p", { class: "hint", text: "LEARNED means you know the plan or recipe. OFFERING means visitors can see it on the public page. Offering something you have not learned is flagged so you can double check it. WANT puts something on the public WANTED board, even if you already have it." }));
+    root.append(help("LEARNED means you know the plan or recipe. OFFERING means visitors can see it on the public page. Offering something you have not learned is flagged so you can double check it. WANT puts something on the public WANTED board, even if you already have it."));
     const searchBox = el("input", { type: "text", class: "search-box", placeholder: "SEARCH...", "aria-label": "Search items", value: search });
     const bar = el("div", { class: "toolbar" }, searchBox,
       el("span", { class: "summary" },
@@ -520,10 +561,11 @@
         const wantedN = all.filter((i) => effective(i).qtyWant > 0).length;
         det.append(el("summary", null,
           el("span", { class: "chev", "aria-hidden": "true" }),
-          el("span", { text: sec.title.toUpperCase() + (sec.enabled ? "" : " (HIDDEN)") }),
+          el("span", { class: "sec-ico" }, window.vsSectionIcon(sec, 18)),
+          el("span", { class: "sec-name", text: sec.title.toUpperCase() + (sec.enabled ? "" : " (HIDDEN)") }),
           el("span", { class: "section-count", text: stockSec ? forTrade + " for trade / " + wantedN + " wanted / " + all.length : planSec ? l + " known / " + w + " wanted / " + all.length : l + " learned / " + o + " offering / " + all.length + (w ? " / " + w + " wanted" : "") })));
         const body = el("div", { class: "sec-body" });
-        const bulk = (label, fn) => el("button", { type: "button", class: "btn", text: label, onclick: () => { shown.forEach(fn); draw(); } });
+        const bulk = (label, fn, icon) => Object.assign(ibtn(icon || "check", label), { onclick: () => { shown.forEach(fn); draw(); } });
         const lootSec = sec.kind === "loot";
         const wantIfMissing = (i) => { const e = effective(i); if (!e.learned && !(e.qtyHave > 0)) setFlag(i, "qtyWant", 1); };
         const fill = () => {
@@ -544,12 +586,12 @@
               chips.append(b);
             }
             body.append(chips);
-            body.append(el("div", { class: "sec-actions" },
-              el("button", { type: "button", class: "btn", text: "MARK SHOWN KNOWN", onclick: () => { view.forEach((i) => setFlag(i, "learned", true)); draw(); } }),
-              el("button", { type: "button", class: "btn", text: "WANT ALL SHOWN", onclick: () => { view.forEach(wantIfMissing); draw(); } }),
-              el("button", { type: "button", class: "btn", text: "WANT NONE SHOWN", onclick: () => { view.forEach((i) => setFlag(i, "qtyWant", 0)); draw(); } })));
-            body.append(el("p", { class: "hint", text: "KNOWN means you have learned the plan. To trade a plan you hold, put the number of copies in QTY and tick OFFER. A plan you know can still be offered, which suits rare plans you keep out of your vendor. WHAT I WANT adds your asking caps, leader bobbleheads or a note, and visitors can negotiate. Plans you mark WANT appear on the public WANTED board, even ones you already know. Open a group below to see its plans." }));
-            body.append(el("div", { class: "arow head" }, el("span", { text: "KNOWN" }), el("span", { text: "OFFER" }), el("span", { text: "PLAN" }), el("span")));
+            body.append(el("div", { class: "sec-actions tools" },
+              Object.assign(ibtn("markall", "Mark every plan shown as known"), { onclick: () => { view.forEach((i) => setFlag(i, "learned", true)); draw(); } }),
+              Object.assign(ibtn("wantall", "Want every plan shown that you do not know yet"), { onclick: () => { view.forEach(wantIfMissing); draw(); } }),
+              Object.assign(ibtn("clearwant", "Clear the want on every plan shown"), { onclick: () => { view.forEach((i) => setFlag(i, "qtyWant", 0)); draw(); } })));
+            body.append(help("KNOWN means you have learned the plan. To trade a plan you hold, put the number of copies in QTY and tick OFFER. A plan you know can still be offered, which suits rare plans you keep out of your vendor. WHAT I WANT adds your asking caps, leader bobbleheads or a note, and visitors can negotiate. Plans you mark WANT appear on the public WANTED board, even ones you already know. Open a group below to see its plans."));
+            body.append(headRow("known", true));
             if (!view.length) body.append(el("p", { class: "hint", text: "No plans match this filter." }));
             for (const g of PLAN_GROUPS) {
               const mine = view.filter((i) => (i.categories || ["other"])[0] === g.key);
@@ -574,21 +616,21 @@
             }
             return;
           } else if (stockSec) {
-            body.append(el("div", { class: "sec-actions" },
-              bulk("OFFER SHOWN IN STOCK", (i) => { if (effective(i).qtyHave > 0) setFlag(i, "offering", true); }),
-              bulk("CLEAR OFFERING", (i) => setFlag(i, "offering", false)),
-              bulk("CLEAR WANTS", (i) => setFlag(i, "qtyWant", 0))));
-            body.append(el("p", { class: "hint", text: "Type how many you have in QTY, then tick OFFER to list them for trade. Visitors can ask for any amount up to what you have in stock. Put the amount you are looking for in WANT and it shows on the public Wanted Board, where visitors can offer some. WHAT I WANT sets your asking price for a bundle, for example 1 leader bobblehead for every 100. Everything is negotiable." }));
-            body.append(el("div", { class: "arow head" }, el("span"), el("span", { text: "OFFER" }), el("span", { text: "ITEM" }), el("span")));
+            body.append(el("div", { class: "sec-actions tools" },
+              bulk("Offer everything shown that you have in stock", (i) => { if (effective(i).qtyHave > 0) setFlag(i, "offering", true); }, "offerall"),
+              bulk("Stop offering everything shown", (i) => setFlag(i, "offering", false), "clearoffer"),
+              bulk("Clear the want on everything shown", (i) => setFlag(i, "qtyWant", 0), "clearwant")));
+            body.append(help("Type how many you have in QTY, then tick OFFER to list them for trade. Visitors can ask for any amount up to what you have in stock. Put the amount you are looking for in WANT and it shows on the public Wanted Board, where visitors can offer some. WHAT I WANT sets your asking price for a bundle, for example 1 leader bobblehead for every 100. Everything is negotiable."));
+            body.append(headRow("", false));
           } else {
-            body.append(el("div", { class: "sec-actions" },
-              bulk(lootSec ? "MARK SHOWN COLLECTED" : "MARK SHOWN LEARNED", (i) => setFlag(i, "learned", true)),
-              bulk(lootSec ? "OFFER SHOWN IN STOCK" : "OFFER SHOWN LEARNED", (i) => { if (lootSec ? effective(i).qtyHave > 0 : effective(i).learned) setFlag(i, "offering", true); }),
-              bulk("CLEAR OFFERING", (i) => setFlag(i, "offering", false)),
-              bulk("WANT ALL SHOWN MISSING", wantIfMissing),
-              bulk("CLEAR WANTS", (i) => setFlag(i, "qtyWant", 0))));
-            if (lootSec) body.append(el("p", { class: "hint", text: "COLLECTED means you own at least one. Type how many you have in QTY, then tick OFFER to list it for trade. Visitors see the quantity next to the name. Tick WANT on pieces you are looking for, and they go on the public WANTED board." }));
-            body.append(el("div", { class: "arow head" }, el("span", { text: lootSec ? "COLLECTED" : "LEARNED" }), el("span", { text: "OFFER" }), el("span", { text: "ITEM" }), el("span")));
+            body.append(el("div", { class: "sec-actions tools" },
+              bulk(lootSec ? "Mark everything shown as collected" : "Mark everything shown as learned", (i) => setFlag(i, "learned", true), "markall"),
+              bulk(lootSec ? "Offer everything shown that you have" : "Offer everything shown that you have learned", (i) => { if (lootSec ? effective(i).qtyHave > 0 : effective(i).learned) setFlag(i, "offering", true); }, "offerall"),
+              bulk("Stop offering everything shown", (i) => setFlag(i, "offering", false), "clearoffer"),
+              bulk("Want everything shown that you do not have yet", wantIfMissing, "wantall"),
+              bulk("Clear the want on everything shown", (i) => setFlag(i, "qtyWant", 0), "clearwant")));
+            if (lootSec) body.append(help("COLLECTED means you own at least one. Type how many you have in QTY, then tick OFFER to list it for trade. Visitors see the quantity next to the name. Tick WANT on pieces you are looking for, and they go on the public WANTED board."));
+            body.append(headRow(lootSec ? "collected" : "learned", true));
           }
           let lastTier = null, lastGroup = null;
           const list = shown;
@@ -1129,7 +1171,13 @@
 
   async function init() {
     if (location.hash === "#orders") tab = "orders";
-    document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { tab = b.dataset.tab; say(""); render(); }));
+    document.querySelectorAll(".tab").forEach((b) => {
+      const label = b.textContent;
+      b.textContent = "";
+      b.append(window.vsIcon(b.dataset.tab, 16), el("span", { class: "tab-label", text: label }));
+      b.setAttribute("data-tip", label.charAt(0) + label.slice(1).toLowerCase());
+      b.addEventListener("click", () => { tab = b.dataset.tab; say(""); render(); });
+    });
     $("saveBtn").addEventListener("click", save);
     $("discardBtn").addEventListener("click", () => { dirty.clear(); updateBar(); render(); });
     window.addEventListener("beforeunload", (e) => { if (dirty.size) { e.preventDefault(); e.returnValue = ""; } });

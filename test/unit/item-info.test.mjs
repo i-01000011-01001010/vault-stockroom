@@ -199,3 +199,23 @@ test("migration numbers do not repeat", () => {
   const nums = files.map((f) => f.slice(0, 4));
   assert.equal(new Set(nums).size, nums.length);
 });
+
+test("looted armor has its own section after looted apparel, and the scout masks moved into it", async () => {
+  const sqlite = build();
+  const secs = sqlite.prepare("SELECT id, title, kind, sort FROM sections ORDER BY sort").all().map((r) => ({ ...r }));
+  assert.deepEqual(secs.map((s) => s.id), ["mods", "weapons", "armor", "underarmor", "apparel", "looted", "looted_armor", "serums", "plans", "resources", "ammo"]);
+  assert.equal(new Set(secs.map((s) => s.sort)).size, secs.length, "every section has its own place");
+  const la = secs.find((s) => s.id === "looted_armor");
+  assert.equal(la.title, "LOOTED ARMOR");
+  assert.equal(la.kind, "loot");
+  assert.deepEqual(ids(sqlite, "SELECT id FROM items WHERE section_id = 'looted_armor' ORDER BY id"), ["la-forest-scout-armor-mask", "la-urban-scout-armor-mask"]);
+  // Running it twice changes nothing more.
+  const before = JSON.stringify(sqlite.prepare("SELECT id, sort FROM sections ORDER BY sort").all());
+  sqlite.exec(fs.readFileSync(path.join(migDir, "0020_looted_armor_section.sql"), "utf8"));
+  assert.equal(JSON.stringify(sqlite.prepare("SELECT id, sort FROM sections ORDER BY sort").all()), before);
+  // The public list serves them as their own section.
+  sqlite.prepare("INSERT INTO item_state (item_id, learned, offering) VALUES ('la-forest-scout-armor-mask', 1, 1) ON CONFLICT(item_id) DO UPDATE SET learned = 1, offering = 1").run();
+  const snap = await buildSnapshot(d1(sqlite));
+  assert.equal(snap.items.find((i) => i.id === "la-forest-scout-armor-mask").section, "looted_armor");
+  assert.ok(snap.sections.some((s) => s.id === "looted_armor"));
+});

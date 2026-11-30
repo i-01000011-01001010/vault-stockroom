@@ -2053,7 +2053,7 @@
   },
   {
    "id": "la-forest-scout-armor-mask",
-   "section": "looted",
+   "section": "looted_armor",
    "name": "Forest Scout Armor Mask",
    "categories": [
     "headwear"
@@ -2061,7 +2061,7 @@
   },
   {
    "id": "la-urban-scout-armor-mask",
-   "section": "looted",
+   "section": "looted_armor",
    "name": "Urban Scout Armor Mask",
    "categories": [
     "headwear"

@@ -339,7 +339,7 @@ label.item:hover { background: var(--glass); }
 .sec-block > summary .section-count { margin-left: auto; }
 .sec-body { padding: 0 14px 14px; }
 .sec-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
-.arow { display: grid; grid-template-columns: 64px 52px 1fr auto; gap: 6px 10px; align-items: center; padding: 5px 4px; border-radius: var(--radius-sm); }
+.arow { display: grid; grid-template-columns: 40px 40px 40px 1fr auto; gap: 6px 8px; align-items: center; padding: 5px 4px; border-radius: var(--radius-sm); }
 .arow:hover { background: var(--glass); }
 .arow.head { color: var(--dim); font-size: 11px; letter-spacing: 1px; border-bottom: 1px solid var(--border); border-radius: 0; margin-bottom: 4px; }
 .arow input[type=checkbox] { accent-color: var(--accent); width: 20px; height: 20px; margin: 0; justify-self: center; cursor: pointer; }
@@ -370,7 +370,7 @@ label.item:hover { background: var(--glass); }
 .checks { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .checks label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .checks input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
-@media (max-width: 720px) { .arow { grid-template-columns: 60px 48px 1fr; } .arow .badges { grid-column: 3; justify-content: flex-start; } }
+@media (max-width: 720px) { .arow { grid-template-columns: 40px 40px 40px 1fr; } .arow .badges { grid-column: 4; justify-content: flex-start; } }
 .btn { background: transparent; border: 1px solid var(--border-strong); color: var(--strong); font-family: var(--font-body); font-size: 12px; letter-spacing: 1px; padding: 8px 14px; cursor: pointer; border-radius: var(--radius-sm); min-height: 36px; }
 .btn:hover { filter: brightness(1.12); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -378,7 +378,6 @@ label.item:hover { background: var(--glass); }
 .panel input[type=text], .panel input[type=password], .panel textarea, .panel select { width: 100%; box-sizing: border-box; background: var(--bg); color: var(--strong); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; padding: 8px 10px; }
 .panel textarea { min-height: 60px; resize: vertical; }
 
-.arow.head span:nth-child(-n+2) { text-align: center; font-size: 10px; }
 body:has(.savebar.visible) .wrap { padding-bottom: 80px; }
 
 /* Gear mods (weapon and armor) */
@@ -559,5 +558,104 @@ body:has(.cart-bar.visible) .demo-badge { bottom: 76px; }
 }
 
 /* Item info chips (tradable, where it comes from) sit in the same row as the other badges. */
-.info-chips { display: contents; }
+.info-chips { display: inline-flex; gap: 2px; min-width: 54px; justify-content: flex-end; }
 .item-from { font-style: italic; }
+
+
+/* ---------- Icons and hover text ---------- */
+.ico { display: block; flex: none; }
+
+/* Hover text: shows on hover, on keyboard focus and on a tap. Edge settings keep it on screen. */
+[data-tip] { position: relative; }
+[data-tip]::after {
+  content: attr(data-tip); position: absolute; bottom: calc(100% + 7px); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: min(240px, 70vw); padding: 6px 9px; border-radius: var(--radius-sm);
+  background: var(--tooltip-bg); color: var(--text); border: 1px solid var(--accent);
+  font: 400 12px/1.35 var(--font-body); letter-spacing: 0; text-align: left; white-space: normal;
+  pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .12s; z-index: 90; box-shadow: var(--shadow);
+}
+[data-tip][data-tip-pos="end"]::after { left: auto; right: 0; transform: none; }
+[data-tip][data-tip-pos="start"]::after { left: 0; transform: none; }
+[data-tip]:hover::after, [data-tip]:focus::after, [data-tip]:focus-within::after, [data-tip]:focus-visible::after { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { [data-tip]::after { transition: none; } }
+
+/* Small round icon button */
+.ibtn { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 32px; height: 32px; padding: 0 7px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: transparent; color: var(--dim); cursor: pointer; font: 600 11px var(--font-body); }
+.ibtn:hover, .ibtn:focus-visible { color: var(--strong); border-color: var(--accent); background: var(--glass); }
+.ibtn.set { color: var(--accent); border-color: var(--accent); }
+.ibtn.danger:hover, .ibtn.danger:focus-visible { color: var(--danger); border-color: var(--danger); }
+.ibtn .cnt { letter-spacing: 0; }
+.ibtn[aria-expanded="true"] { background: var(--glass); color: var(--strong); border-color: var(--accent); }
+
+/* A checkbox drawn as an icon. The real input sits on top, invisible, so clicks, taps and keys all work. */
+.itog { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: var(--radius-sm); border: 1px solid transparent; color: var(--dim); cursor: pointer; justify-self: center; }
+.itog input { position: absolute; inset: 0; width: 100% !important; height: 100% !important; margin: 0 !important; opacity: 0; cursor: pointer; }
+.itog:hover { color: var(--strong); background: var(--glass); }
+.itog:has(input:checked) { color: var(--accent); border-color: var(--accent); background: var(--glass); }
+.itog:has(input:checked) .ico { fill: currentColor; fill-opacity: .18; }
+.itog:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+.itog:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+.ctog { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--dim); cursor: pointer; }
+.ctog input { position: absolute; inset: 0; width: 100% !important; height: 100% !important; margin: 0 !important; opacity: 0; cursor: pointer; }
+.ctog:has(input:checked) { color: var(--accent); border-color: var(--accent); background: var(--glass); }
+
+/* Small status icons in a row */
+.ichip { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; color: var(--dim); border-radius: 50%; }
+.ichip.on { color: var(--accent); }
+.ichip.warn { color: var(--danger); }
+.info-chips { display: inline-flex; gap: 2px; min-width: 54px; justify-content: flex-end; }
+.qty-label { display: inline-flex; align-items: center; gap: 4px; color: var(--dim); }
+.badge.meta { opacity: .75; }
+
+/* Column headers in the stock lists are icons too */
+.arow.head .hcell { display: inline-flex; justify-content: center; color: var(--dim); }
+.arow.head .hcell[data-tip] { cursor: help; }
+
+/* Toolbars made of icon buttons */
+.sec-actions.tools { gap: 6px; }
+
+/* Help that folds away */
+.help { margin: 0 0 12px; }
+.help > summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; color: var(--dim); font-size: 11px; letter-spacing: 1px; padding: 4px 8px 4px 4px; border-radius: var(--radius-sm); }
+.help > summary::-webkit-details-marker { display: none; }
+.help > summary:hover { color: var(--strong); }
+.help p { margin: 6px 0 0; color: var(--dim); font-size: 13px; line-height: 1.5; max-width: 72ch; }
+
+/* Section titles carry an icon, and shrink before they wrap into a tall block on a phone */
+.sec-ico { display: inline-flex; color: var(--accent); align-self: center; }
+.sec-block > summary .sec-name { flex: 1 1 auto; min-width: 0; }
+
+/* Admin tabs: one scrollable row with icons, never stacked */
+.tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { display: inline-flex; align-items: center; gap: 7px; flex: none; }
+.tab[data-tip]::after { display: none; }
+@media (max-width: 560px) {
+  .tab { padding: 9px 12px; }
+  .section-title, .sec-block > summary { font-size: calc(var(--head-size) * 0.8); }
+  .sec-block > summary { gap: 8px; align-items: center; flex-wrap: wrap; }
+  .sec-block > summary .section-count { margin-left: 0; flex-basis: 100%; padding-left: 34px; font-size: 11px; }
+}
+
+/* Shop side */
+.customize-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border-radius: var(--radius-sm); }
+.customize-btn.on { background: var(--glass); }
+.jump-pill { display: inline-flex; align-items: center; gap: 6px; }
+.jump-pill .ico { color: var(--accent); }
+.section-head .sec-ico { align-self: center; }
+.item-from { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.item-from .ichip { width: 22px; height: 22px; }
+@media (max-width: 560px) {
+  .section-head { gap: 8px; flex-wrap: wrap; align-items: center; }
+  .section-head .section-count { margin-left: 0; flex-basis: 100%; padding-left: 4px; font-size: 11px; }
+  .section-head .idx { display: none; }
+}
+
+/* Fixed slots keep every row's buttons in the same columns */
+.arow .badges { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.arow .badges > * { order: 1; }
+.arow .badges > .ibtn.danger { order: 9; }
+.slot { display: inline-block; width: 32px; height: 32px; flex: none; }
+.slot.mods-slot, .ibtn.mods-slot { width: 58px; min-width: 58px; }
+.ibtn.mods-slot { justify-content: center; }
+@media (max-width: 720px) { .arow .badges { grid-column: 1 / -1; justify-content: flex-end; flex-wrap: nowrap; gap: 4px; } .arow .info-chips { min-width: 50px; } }
