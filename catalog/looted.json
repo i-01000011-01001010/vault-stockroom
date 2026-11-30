@@ -2786,6 +2786,38 @@
    "categories": [
     "headwear"
    ]
+  },
+  {
+   "id": "la-pollys-old-head",
+   "section": "looted",
+   "name": "Polly's Old Head",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-pompadour-wig",
+   "section": "looted",
+   "name": "Pompadour Wig",
+   "categories": [
+    "headwear"
+   ]
+  },
+  {
+   "id": "la-presidential-power-suit",
+   "section": "looted",
+   "name": "Presidential \"Power\" Suit",
+   "categories": [
+    "outfit"
+   ]
+  },
+  {
+   "id": "la-prisoner-collar",
+   "section": "looted",
+   "name": "Prisoner Collar",
+   "categories": [
+    "headwear"
+   ]
   }
  ]
 }

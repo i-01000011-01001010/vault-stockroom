@@ -219,3 +219,26 @@ test("looted armor has its own section after looted apparel, and the scout masks
   assert.equal(snap.items.find((i) => i.id === "la-forest-scout-armor-mask").section, "looted_armor");
   assert.ok(snap.sections.some((s) => s.id === "looted_armor"));
 });
+
+test("the bomber jacket is tradable, offered, and shows its source to visitors", async () => {
+  const sqlite = build();
+  const row = sqlite.prepare("SELECT i.tradable, i.obtained_from AS src, s.offering, s.learned FROM items i JOIN item_state s ON s.item_id = i.id WHERE i.id = 'la-bomber-jacket'").get();
+  assert.equal(row.tradable, 1);
+  assert.equal(row.src, "quest");
+  assert.equal(row.offering, 1);
+  // Needs to be collected too before visitors see it, as with any looted item.
+  sqlite.prepare("UPDATE item_state SET learned = 1 WHERE item_id = 'la-bomber-jacket'").run();
+  const snap = await buildSnapshot(d1(sqlite));
+  const it = snap.items.find((i) => i.id === "la-bomber-jacket");
+  assert.ok(it, "visible to visitors");
+  assert.equal(it.from, "quest");
+});
+
+test("four more looted apparel items are added once, tradable and ready to be ticked", () => {
+  const sqlite = build();
+  const rows = sqlite.prepare("SELECT i.name, i.section_id, i.tradable, i.deleted, s.learned FROM items i JOIN item_state s ON s.item_id = i.id WHERE i.id IN ('la-pollys-old-head','la-pompadour-wig','la-presidential-power-suit','la-prisoner-collar') ORDER BY i.name").all().map((r) => ({ ...r }));
+  assert.deepEqual(rows.map((r) => r.name), ["Polly's Old Head", "Pompadour Wig", "Presidential \"Power\" Suit", "Prisoner Collar"]);
+  assert.ok(rows.every((r) => r.section_id === "looted" && r.tradable === 1 && r.deleted === 0 && r.learned === 0));
+  const cat = JSON.parse(fs.readFileSync(path.join(migDir, "..", "catalog", "looted.json"), "utf8"));
+  assert.equal(cat.items.filter((i) => /^la-(pollys-old-head|pompadour-wig|presidential-power-suit|prisoner-collar)$/.test(i.id)).length, 4);
+});

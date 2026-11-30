@@ -316,6 +316,7 @@
 
     // Price expectations open in a small panel under the row, so rows stay short on a phone.
     const detailsBtn = ibtn("price", "What I want in return");
+    detailsBtn.setAttribute("data-tip-pos", "start");
     detailsBtn.setAttribute("aria-expanded", "false");
     const wrap = el("div", { class: "arow-wrap" });
     const learnTip = plan ? HEAD_TIPS.known : isLoot(it) ? HEAD_TIPS.collected : HEAD_TIPS.learned;
@@ -410,6 +411,7 @@
     const craftSec = DATA.sections.find((x) => x.id === it.section);
     if (craftSec && craftSec.kind === "craft") {
       const lb = ibtn("link", linkedPlan ? "Linked to a plan. Change the link" : "Link to the plan that teaches it", linkedPlan ? "set" : "");
+      lb.setAttribute("data-tip-pos", "start");
       let lp = null;
       lb.addEventListener("click", () => {
         if (lp) { lp.remove(); lp = null; return; }
@@ -691,26 +693,22 @@
     for (const g of gone) {
       const sec = (DATA.sections.find((x) => x.id === g.section) || {}).title || g.section;
       const origin = [sec, g.source === "custom" ? "your own item" : "catalog" + (g.version ? " " + g.version : ""), g.from ? "from: " + (FROM_LABELS[g.from] || g.from).toLowerCase() : ""].filter(Boolean).join(" / ");
-      body.append(el("div", { class: "arow" }, el("span"), el("span"),
+      const restoreBtn = ibtn("restore", "Restore this item", "");
+      restoreBtn.addEventListener("click", async () => {
+        try { await api("/api/admin/items/" + g.id + "/restore", "POST", {}); await reload(); render(); say("Restored."); }
+        catch (e) { say(e.message, true); }
+      });
+      // Removing for good takes two confirmations. Saying no at either one stops there.
+      const purgeBtn = ibtn("purge", "Delete forever. This cannot be undone", "danger");
+      purgeBtn.addEventListener("click", async () => {
+        if (!confirm("Remove \"" + g.name + "\" completely?")) return;
+        if (!confirm("Are you sure? \"" + g.name + "\" will be gone for good and cannot be restored.")) return;
+        try { await api("/api/admin/items/" + g.id + "/purge", "POST", {}); await reload(); render(); say("Removed for good."); }
+        catch (e) { say(e.message, true); }
+      });
+      body.append(el("div", { class: "del-row" },
         el("div", { class: "nm", text: g.name }, el("small", { text: origin })),
-        el("div", { class: "badges" },
-          el("button", {
-            type: "button", class: "btn", text: "RESTORE",
-            onclick: async () => {
-              try { await api("/api/admin/items/" + g.id + "/restore", "POST", {}); await reload(); render(); say("Restored."); }
-              catch (e) { say(e.message, true); }
-            },
-          }),
-          // Removing for good takes two confirmations. Saying no at either one stops there.
-          el("button", {
-            type: "button", class: "btn", text: "DELETE FOREVER", title: "Remove this item completely",
-            onclick: async () => {
-              if (!confirm("Remove \"" + g.name + "\" completely?")) return;
-              if (!confirm("Are you sure? \"" + g.name + "\" will be gone for good and cannot be restored.")) return;
-              try { await api("/api/admin/items/" + g.id + "/purge", "POST", {}); await reload(); render(); say("Removed for good."); }
-              catch (e) { say(e.message, true); }
-            },
-          }))));
+        el("div", { class: "del-actions" }, restoreBtn, purgeBtn)));
     }
     det.append(body);
     return det;
@@ -858,7 +856,7 @@
     if (data.blocks.length) {
       root.append(el("div", { class: "subhead", text: "BLOCKED SENDERS" }));
       for (const b of data.blocks) {
-        root.append(el("div", { class: "arow" }, el("span", { class: "nm", text: (b.reason || "blocked") + " (" + new Date(b.created_at).toLocaleDateString() + ")" }),
+        root.append(el("div", { class: "del-row" }, el("span", { class: "nm", text: (b.reason || "blocked") + " (" + new Date(b.created_at).toLocaleDateString() + ")" }),
           el("button", { type: "button", class: "btn", text: "UNBLOCK", onclick: async () => { try { await api("/api/admin/blocks/" + b.ip_hash, "DELETE"); render(); } catch (e) { say(e.message, true); } } })));
       }
     }

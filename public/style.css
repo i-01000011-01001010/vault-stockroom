@@ -671,3 +671,15 @@ body:has(.demo-badge:not([hidden])) .float-nav { bottom: 124px; }
 [data-tip][data-tip-pos="left"]::after { left: auto; right: calc(100% + 8px); bottom: auto; top: 50%; transform: translateY(-50%); }
 @media print { .float-nav { display: none; } }
 @media (max-width: 560px) { body:has(.demo-badge:not([hidden])) .float-nav { bottom: 84px; } }
+
+/* Deleted items: the name takes the room, two icon buttons sit at the end */
+.del-row { display: flex; align-items: center; gap: 10px; padding: 6px 4px; border-bottom: 1px solid var(--border); }
+.del-row .nm { flex: 1 1 auto; min-width: 0; color: var(--strong); overflow-wrap: anywhere; }
+.del-row .nm small { display: block; color: var(--dim); font-size: 12px; }
+.del-actions { display: flex; gap: 6px; flex: none; }
+/* On a phone, leave room beside the list so the floating shortcuts never cover a row's buttons */
+@media (max-width: 720px) {
+  #adminMain:has(.float-nav) { padding-right: 46px; }
+  .float-nav { padding: 4px; gap: 4px; }
+  .float-btn { width: 36px; height: 36px; }
+}
