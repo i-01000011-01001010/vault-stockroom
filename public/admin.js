@@ -549,6 +549,15 @@
     const listWrap = el("div");
     root.append(listWrap);
 
+    // Floating buttons that stay on screen while scrolling: close every section, open every section, back to the top.
+    const setAll = (open) => listWrap.querySelectorAll("details.sec-block").forEach((d) => { d.open = open; });
+    const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mkFloat = (icon, tip, fn) => { const b = ibtn(icon, tip, "float-btn"); b.setAttribute("data-tip-pos", "left"); b.addEventListener("click", fn); return b; };
+    root.append(el("div", { class: "float-nav", role: "group", "aria-label": "Page shortcuts" },
+      mkFloat("collapse", "Collapse all sections", () => setAll(false)),
+      mkFloat("expand", "Expand all sections", () => setAll(true)),
+      mkFloat("top", "Back to the top", () => window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }))));
+
     const draw = () => {
       listWrap.textContent = "";
       const q = search.trim().toLowerCase();
