@@ -55,8 +55,11 @@ test("the cleanup removes what should go, adds the helmet and renames the sectio
     assert.equal(sqlite.prepare("SELECT 1 FROM items WHERE id = ?").get(id), undefined, id + " should be gone");
     assert.equal(sqlite.prepare("SELECT 1 FROM item_state WHERE item_id = ?").get(id), undefined);
   }
+  // The hood goes with the suit, but both plans stay, marked as crafting something that cannot be traded.
+  assert.equal(sqlite.prepare("SELECT 1 FROM items WHERE id = 'ap-ghillie-suit-hood'").get(), undefined);
+  assert.equal(sqlite.prepare("SELECT tradable FROM items WHERE id = 'pl-ghillie-suit-hood'").get().tradable, 0);
   // Crafted items outside the list are untouched.
-  assert.ok(sqlite.prepare("SELECT 1 FROM items WHERE id = 'ap-ghillie-suit-hood'").get());
+  assert.ok(sqlite.prepare("SELECT 1 FROM items WHERE id = 'ap-trench-runners-hood'").get());
   const helmet = sqlite.prepare("SELECT * FROM items WHERE id = 'la-army-helmet'").get();
   assert.equal(helmet.section_id, "looted");
   assert.equal(helmet.tradable, 1);
@@ -107,8 +110,8 @@ test("the public list hides untradable items, keeps untradable plans with a note
   const state = (id, learned, offering, have, want) =>
     sqlite.prepare("INSERT INTO item_state (item_id, learned, offering, qty_have, qty_want) VALUES (?, ?, ?, ?, ?) ON CONFLICT(item_id) DO UPDATE SET learned = excluded.learned, offering = excluded.offering, qty_have = excluded.qty_have, qty_want = excluded.qty_want").run(id, learned, offering, have, want);
   // An untradable craftable on offer must not show.
-  sqlite.exec("UPDATE items SET tradable = 0 WHERE id = 'ap-ghillie-suit-hood'");
-  state("ap-ghillie-suit-hood", 1, 1, 0, 0);
+  sqlite.exec("UPDATE items SET tradable = 0 WHERE id = 'ap-trench-runners-hood'");
+  state("ap-trench-runners-hood", 1, 1, 0, 0);
   // A tradable craftable on offer shows.
   state("ap-trench-runners-coat", 1, 1, 0, 0);
   // An untradable plan that is wanted still shows, with a note.
@@ -117,7 +120,7 @@ test("the public list hides untradable items, keeps untradable plans with a note
   state("la-army-fatigues", 1, 0, 1, 1);
   const snap = await buildSnapshot(db);
   const byId = new Map(snap.items.map((i) => [i.id, i]));
-  assert.equal(byId.has("ap-ghillie-suit-hood"), false);
+  assert.equal(byId.has("ap-trench-runners-hood"), false);
   assert.equal(byId.get("ap-trench-runners-coat").available, true);
   assert.equal(byId.get("ap-trench-runners-coat").from, "vendor");
   assert.equal(byId.get("pl-mercenary-outfit").noTrade, 1);
@@ -126,7 +129,7 @@ test("the public list hides untradable items, keeps untradable plans with a note
   assert.equal("tradable" in byId.get("ap-trench-runners-coat"), false, "the raw tradable flag is not sent to visitors");
   // The admin still sees everything, including the untradable item.
   const all = await loadAll(db);
-  assert.equal(all.items.find((i) => i.id === "ap-ghillie-suit-hood").tradable, false);
+  assert.equal(all.items.find((i) => i.id === "ap-trench-runners-hood").tradable, false);
 });
 
 // Calls the admin API the way the page does.
@@ -151,16 +154,16 @@ async function admin(db, method, route, body) {
 test("saving item info validates its input and sticks", async () => {
   const sqlite = build();
   const db = d1(sqlite);
-  let r = await admin(db, "PUT", "/api/admin/items/ap-ghillie-suit-hood/info", { tradable: false, obtainedFrom: "first", obtainedNote: "  free with the subscription  " });
+  let r = await admin(db, "PUT", "/api/admin/items/ap-trench-runners-hood/info", { tradable: false, obtainedFrom: "first", obtainedNote: "  free with the subscription  " });
   assert.equal(r.status, 200);
-  const row = sqlite.prepare("SELECT tradable, obtained_from, obtained_note FROM items WHERE id = 'ap-ghillie-suit-hood'").get();
+  const row = sqlite.prepare("SELECT tradable, obtained_from, obtained_note FROM items WHERE id = 'ap-trench-runners-hood'").get();
   assert.deepEqual({ ...row }, { tradable: 0, obtained_from: "first", obtained_note: "free with the subscription" });
-  r = await admin(db, "PUT", "/api/admin/items/ap-ghillie-suit-hood/info", { tradable: null, obtainedFrom: "" });
+  r = await admin(db, "PUT", "/api/admin/items/ap-trench-runners-hood/info", { tradable: null, obtainedFrom: "" });
   assert.equal(r.status, 200);
-  assert.equal(sqlite.prepare("SELECT tradable FROM items WHERE id = 'ap-ghillie-suit-hood'").get().tradable, null);
-  r = await admin(db, "PUT", "/api/admin/items/ap-ghillie-suit-hood/info", { obtainedFrom: "made-up" });
+  assert.equal(sqlite.prepare("SELECT tradable FROM items WHERE id = 'ap-trench-runners-hood'").get().tradable, null);
+  r = await admin(db, "PUT", "/api/admin/items/ap-trench-runners-hood/info", { obtainedFrom: "made-up" });
   assert.equal(r.status, 400);
-  r = await admin(db, "PUT", "/api/admin/items/ap-ghillie-suit-hood/info", { tradable: "yes" });
+  r = await admin(db, "PUT", "/api/admin/items/ap-trench-runners-hood/info", { tradable: "yes" });
   assert.equal(r.status, 400);
   r = await admin(db, "PUT", "/api/admin/items/nope/info", { tradable: true });
   assert.equal(r.status, 404);
@@ -169,23 +172,23 @@ test("saving item info validates its input and sticks", async () => {
 test("removing for good only works on an item that is already deleted", async () => {
   const sqlite = build();
   const db = d1(sqlite);
-  let r = await admin(db, "POST", "/api/admin/items/ap-ghillie-suit-hood/purge", {});
+  let r = await admin(db, "POST", "/api/admin/items/ap-trench-runners-hood/purge", {});
   assert.equal(r.status, 400, "a live item cannot be removed in one step");
-  assert.ok(sqlite.prepare("SELECT 1 FROM items WHERE id = 'ap-ghillie-suit-hood'").get());
-  r = await admin(db, "DELETE", "/api/admin/items/ap-ghillie-suit-hood");
+  assert.ok(sqlite.prepare("SELECT 1 FROM items WHERE id = 'ap-trench-runners-hood'").get());
+  r = await admin(db, "DELETE", "/api/admin/items/ap-trench-runners-hood");
   assert.equal(r.status, 200);
-  r = await admin(db, "POST", "/api/admin/items/ap-ghillie-suit-hood/purge", {});
+  r = await admin(db, "POST", "/api/admin/items/ap-trench-runners-hood/purge", {});
   assert.equal(r.status, 200);
-  assert.equal(sqlite.prepare("SELECT 1 FROM items WHERE id = 'ap-ghillie-suit-hood'").get(), undefined);
-  assert.equal(sqlite.prepare("SELECT 1 FROM item_state WHERE item_id = 'ap-ghillie-suit-hood'").get(), undefined);
-  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM gear_mods WHERE item_id = 'ap-ghillie-suit-hood'").get().n, 0);
+  assert.equal(sqlite.prepare("SELECT 1 FROM items WHERE id = 'ap-trench-runners-hood'").get(), undefined);
+  assert.equal(sqlite.prepare("SELECT 1 FROM item_state WHERE item_id = 'ap-trench-runners-hood'").get(), undefined);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM gear_mods WHERE item_id = 'ap-trench-runners-hood'").get().n, 0);
 });
 
 test("the deleted list says where each item came from", async () => {
   const sqlite = build();
-  sqlite.exec("UPDATE items SET deleted = 1, obtained_from = 'atomic' WHERE id = 'ap-ghillie-suit-hood'");
+  sqlite.exec("UPDATE items SET deleted = 1, obtained_from = 'atomic' WHERE id = 'ap-trench-runners-hood'");
   const all = await loadAll(d1(sqlite), { withDeleted: true });
-  const g = all.deleted.find((d) => d.id === "ap-ghillie-suit-hood");
+  const g = all.deleted.find((d) => d.id === "ap-trench-runners-hood");
   assert.equal(g.section, "apparel");
   assert.equal(g.source, "catalog");
   assert.equal(g.from, "atomic");

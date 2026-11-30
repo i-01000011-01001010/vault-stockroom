@@ -22,18 +22,18 @@ WHERE qty_want > 0
        END = 1
   );
 
--- Removed for good: scout armor sets (not craftable), Atomic Shop and Fallout 1st items, the Ghillie Suit and Mercenary Outfit
--- (craftable but not tradable), a coat that does not exist, and a duplicate of an item that is already crafted.
+-- Removed for good: scout armor sets (not craftable), Atomic Shop and Fallout 1st items, the Ghillie Suit with its hood and the
+-- Mercenary Outfit (craftable but not tradable), a coat that does not exist, and a duplicate of an item that is already crafted.
 DELETE FROM mod_state WHERE mod_id IN (SELECT id FROM gear_mods WHERE item_id IN
-  ('ar-forest-scout', 'ar-urban-scout', 'la-american-tank-helmet', 'la-american-trucker-cap', 'la-black-eyepatch', 'ap-ghillie-suit', 'ap-mercenary-outfit', 'la-blue-ridge-caravan-coat', 'la-pint-sized-phantom-outfit'));
+  ('ar-forest-scout', 'ar-urban-scout', 'la-american-tank-helmet', 'la-american-trucker-cap', 'la-black-eyepatch', 'ap-ghillie-suit', 'ap-ghillie-suit-hood', 'ap-mercenary-outfit', 'la-blue-ridge-caravan-coat', 'la-pint-sized-phantom-outfit'));
 DELETE FROM gear_mods WHERE item_id IN
-  ('ar-forest-scout', 'ar-urban-scout', 'la-american-tank-helmet', 'la-american-trucker-cap', 'la-black-eyepatch', 'ap-ghillie-suit', 'ap-mercenary-outfit', 'la-blue-ridge-caravan-coat', 'la-pint-sized-phantom-outfit');
+  ('ar-forest-scout', 'ar-urban-scout', 'la-american-tank-helmet', 'la-american-trucker-cap', 'la-black-eyepatch', 'ap-ghillie-suit', 'ap-ghillie-suit-hood', 'ap-mercenary-outfit', 'la-blue-ridge-caravan-coat', 'la-pint-sized-phantom-outfit');
 DELETE FROM item_state WHERE item_id IN
-  ('ar-forest-scout', 'ar-urban-scout', 'la-american-tank-helmet', 'la-american-trucker-cap', 'la-black-eyepatch', 'ap-ghillie-suit', 'ap-mercenary-outfit', 'la-blue-ridge-caravan-coat', 'la-pint-sized-phantom-outfit');
+  ('ar-forest-scout', 'ar-urban-scout', 'la-american-tank-helmet', 'la-american-trucker-cap', 'la-black-eyepatch', 'ap-ghillie-suit', 'ap-ghillie-suit-hood', 'ap-mercenary-outfit', 'la-blue-ridge-caravan-coat', 'la-pint-sized-phantom-outfit');
 UPDATE items SET plan_id = NULL WHERE plan_id IN ('ar-forest-scout', 'ar-urban-scout');
 UPDATE items SET variant_of = NULL WHERE variant_of IN ('ar-forest-scout', 'ar-urban-scout');
 DELETE FROM items WHERE id IN
-  ('ar-forest-scout', 'ar-urban-scout', 'la-american-tank-helmet', 'la-american-trucker-cap', 'la-black-eyepatch', 'ap-ghillie-suit', 'ap-mercenary-outfit', 'la-blue-ridge-caravan-coat', 'la-pint-sized-phantom-outfit');
+  ('ar-forest-scout', 'ar-urban-scout', 'la-american-tank-helmet', 'la-american-trucker-cap', 'la-black-eyepatch', 'ap-ghillie-suit', 'ap-ghillie-suit-hood', 'ap-mercenary-outfit', 'la-blue-ridge-caravan-coat', 'la-pint-sized-phantom-outfit');
 
 -- New: a looted helmet.
 INSERT OR IGNORE INTO items (id, section_id, source, name, categories, catalog_version, deleted, tradable, obtained_from)
@@ -47,7 +47,7 @@ UPDATE items SET tradable = 1, obtained_from = 'vendor', obtained_note = 'Plan b
 
 -- Plans whose crafted item cannot be traded.
 UPDATE items SET tradable = 0, obtained_from = 'quest', obtained_note = 'Plan comes from a quest' WHERE id = 'pl-mercenary-outfit';
-UPDATE items SET tradable = 0 WHERE id = 'pl-ghillie-suit';
+UPDATE items SET tradable = 0 WHERE id IN ('pl-ghillie-suit', 'pl-ghillie-suit-hood');
 
 -- Section names say what the lists hold. Only the original names change, so a name you picked yourself stays.
 UPDATE sections SET title = 'CRAFTED LEGENDARY MODS' WHERE id = 'mods' AND title = 'LEGENDARY MODS';
