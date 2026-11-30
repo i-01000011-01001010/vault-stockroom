@@ -352,6 +352,59 @@ async function restoreItem(env, actor, origin, id) {
   return json({ ok: true });
 }
 
+// Where an item comes from. The labels live in the pages; the worker only needs to know which codes are valid.
+const FROM_CODES = new Set(["loot", "vendor", "event", "quest", "scoreboard", "atomic", "first", "other"]);
+
+// Whether the finished item can be traded, and where it comes from. Works on any item, catalog or custom,
+// and never touches what a catalog update ships, so these choices survive updates.
+async function setInfo(request, env, actor, origin, id) {
+  const row = await env.DB.prepare("SELECT name FROM items WHERE id = ? AND deleted = 0").bind(id).first();
+  if (!row) throw new HttpError(404, "Unknown item.");
+  const body = await readJson(request, 1000);
+  const sets = [];
+  const vals = [];
+  if ("tradable" in body) {
+    if (body.tradable !== null && typeof body.tradable !== "boolean") throw new HttpError(400, "Tradable must be yes, no or not checked.");
+    sets.push("tradable = ?");
+    vals.push(body.tradable === null ? null : body.tradable ? 1 : 0);
+  }
+  if ("obtainedFrom" in body) {
+    const v = body.obtainedFrom;
+    if (v !== null && v !== "" && !FROM_CODES.has(v)) throw new HttpError(400, "Unknown source.");
+    sets.push("obtained_from = ?");
+    vals.push(v || null);
+  }
+  if ("obtainedNote" in body) {
+    const n = typeof body.obtainedNote === "string" ? body.obtainedNote.trim().slice(0, 120) : "";
+    sets.push("obtained_note = ?");
+    vals.push(n || null);
+  }
+  if (!sets.length) throw new HttpError(400, "Nothing to change.");
+  await mutate(env, origin, actor, "item.info", `${row.name} (${id})`, [
+    env.DB.prepare(`UPDATE items SET ${sets.join(", ")} WHERE id = ?`).bind(...vals, id),
+  ]);
+  return json({ ok: true });
+}
+
+// Removes an item that is already hidden, for good. Nothing else is affected: plans and craftables that
+// pointed at it stop using it, and past requests keep their own copy of the name. A later catalog update
+// could bring it back only if that update ships it again.
+async function purgeItem(env, actor, origin, id) {
+  const row = await env.DB.prepare("SELECT name, deleted FROM items WHERE id = ?").bind(id).first();
+  if (!row) throw new HttpError(404, "Unknown item.");
+  if (!row.deleted) throw new HttpError(400, "Delete the item first, then remove it for good from the deleted list.");
+  await mutate(env, origin, actor, "item.purge", `${row.name} (${id})`, [
+    env.DB.prepare("UPDATE items SET plan_id = NULL WHERE plan_id = ?").bind(id),
+    env.DB.prepare("UPDATE items SET variant_of = NULL WHERE variant_of = ?").bind(id),
+    env.DB.prepare("UPDATE gear_mods SET plan_id = NULL WHERE plan_id = ?").bind(id),
+    env.DB.prepare("DELETE FROM mod_state WHERE mod_id IN (SELECT id FROM gear_mods WHERE item_id = ?)").bind(id),
+    env.DB.prepare("DELETE FROM gear_mods WHERE item_id = ?").bind(id),
+    env.DB.prepare("DELETE FROM item_state WHERE item_id = ?").bind(id),
+    env.DB.prepare("DELETE FROM items WHERE id = ? AND deleted = 1").bind(id),
+  ]);
+  return json({ ok: true });
+}
+
 // Ties a craftable to the plan that teaches it, and a unique weapon to the weapon it is a version of.
 async function setLinks(request, env, actor, origin, id) {
   const row = await env.DB.prepare("SELECT name FROM items WHERE id = ? AND deleted = 0").bind(id).first();
@@ -391,6 +444,9 @@ async function exportAll(env) {
     sections: all.sections.map((s) => ({ id: s.id, enabled: s.enabled })),
     modsLearned: Object.values(all.gearMods).flatMap((groups) => groups.flatMap((g) => g.mods.filter((m) => m.k).map((m) => m.id))),
     links: all.items.filter((i) => i.planId || i.variantOf).map((i) => ({ id: i.id, planId: i.planId || null, variantOf: i.variantOf || null })),
+    info: all.items
+      .filter((i) => i.tradable !== undefined || i.from || i.fromNote)
+      .map((i) => ({ id: i.id, tradable: i.tradable ?? null, from: i.from || null, note: i.fromNote || null })),
     state: all.items
       .filter((i) => i.learned || i.offering || i.qtyHave || i.qtyWant || i.priceLines.length || i.priceNote)
       .map((i) => ({
@@ -490,6 +546,21 @@ async function importAll(request, env, actor, origin) {
     stateCount++;
   }
 
+  // Whether items are tradable and where they come from, only for items that exist.
+  for (const f of Array.isArray(body.info) ? body.info : []) {
+    if (!f || typeof f.id !== "string" || !knownItems.has(f.id)) continue;
+    stmts.push(
+      env.DB
+        .prepare("UPDATE items SET tradable = ?, obtained_from = ?, obtained_note = ? WHERE id = ?")
+        .bind(
+          f.tradable === true ? 1 : f.tradable === false ? 0 : null,
+          FROM_CODES.has(f.from) ? f.from : null,
+          typeof f.note === "string" && f.note.trim() ? f.note.trim().slice(0, 120) : null,
+          f.id
+        )
+    );
+  }
+
   // Links between craftables, plans and variants, only to items that exist.
   for (const l of Array.isArray(body.links) ? body.links : []) {
     if (!l || typeof l.id !== "string" || !knownItems.has(l.id)) continue;
@@ -571,8 +642,10 @@ export async function adminRoute(request, env, url, ctx) {
   const m = path.match(/^\/api\/admin\/items\/([A-Za-z0-9_-]{1,64})$/);
   if (m && method === "PUT") return updateItem(request, env, admin.email, origin, m[1]);
   if (m && method === "DELETE") return deleteItem(env, admin.email, origin, m[1]);
-  const lm = path.match(/^\/api\/admin\/items\/([A-Za-z0-9_-]{1,64})\/(links|restore)$/);
+  const lm = path.match(/^\/api\/admin\/items\/([A-Za-z0-9_-]{1,64})\/(links|restore|info|purge)$/);
   if (lm && method === "PUT" && lm[2] === "links") return setLinks(request, env, admin.email, origin, lm[1]);
+  if (lm && method === "PUT" && lm[2] === "info") return setInfo(request, env, admin.email, origin, lm[1]);
+  if (lm && method === "POST" && lm[2] === "purge") return purgeItem(env, admin.email, origin, lm[1]);
   if (lm && method === "POST" && lm[2] === "restore") return restoreItem(env, admin.email, origin, lm[1]);
 
   throw new HttpError(404, "Not found.");

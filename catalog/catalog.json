@@ -1411,7 +1411,7 @@
   {
    "id": "m3-lucky",
    "section": "mods",
-   "name": "Lucky",
+   "name": "Lucky Hit",
    "tier": 3,
    "material": "Bobblehead: Luck",
    "appliesTo": [
@@ -2954,11 +2954,6 @@
    "name": "Excavator Power Armor (full set)"
   },
   {
-   "id": "ar-forest-scout",
-   "section": "armor",
-   "name": "Forest Scout Armor (full set)"
-  },
-  {
    "id": "ar-leather",
    "section": "armor",
    "name": "Leather Armor (full set)"
@@ -3012,11 +3007,6 @@
    "id": "ar-pa-ultracite",
    "section": "armor",
    "name": "Ultracite Power Armor (full set)"
-  },
-  {
-   "id": "ar-urban-scout",
-   "section": "armor",
-   "name": "Urban Scout Armor (full set)"
   },
   {
    "id": "ar-wood",
@@ -3778,11 +3768,6 @@
    "name": "Enforcer's Outfit"
   },
   {
-   "id": "ap-ghillie-suit",
-   "section": "apparel",
-   "name": "Ghillie Suit"
-  },
-  {
    "id": "ap-ghillie-suit-hood",
    "section": "apparel",
    "name": "Ghillie Suit Hood"
@@ -3796,11 +3781,6 @@
    "id": "ap-makeshift-ronin-helmet",
    "section": "apparel",
    "name": "Makeshift Ronin Helmet"
-  },
-  {
-   "id": "ap-mercenary-outfit",
-   "section": "apparel",
-   "name": "Mercenary Outfit"
   },
   {
    "id": "ap-muni-drudger-outfit",

@@ -209,11 +209,21 @@ function buildItemNode(it, opts) {
     mat.textContent = "\u21B3 " + it.materials.join(" \u00B7 ");
     body.appendChild(mat);
   }
+  // Where it comes from, when the owner has said, and a warning on a plan whose crafted item cannot be traded.
+  const fromText = [FROM_LABELS[it.from], it.fromNote].filter(Boolean).join(": ");
+  if (fromText || it.noTrade) {
+    const from = document.createElement("span");
+    from.className = "item-material item-from";
+    from.textContent = (it.noTrade ? "Crafted item cannot be traded. " : "") + fromText;
+    body.appendChild(from);
+  }
   div.appendChild(body);
 
   if (it.gearMods && it.gearMods.length && opts.selectable && it.available) return wrapWithGearMods(div, it, opts);
   return div;
 }
+
+const FROM_LABELS = { loot: "Loot", vendor: "Vendor", event: "Event", quest: "Quest", scoreboard: "Scoreboard", atomic: "Atomic Shop", first: "Fallout 1st", other: "Other" };
 
 /* Weapons and armor with standard mods get a small CUSTOMIZE button beside the row. It opens a
    panel for that one item: a level (MAX unless changed) and one mod per slot. The choices are

@@ -557,3 +557,7 @@ body:has(.cart-bar.visible) .demo-badge { bottom: 76px; }
   .demo-badge { left: 12px; right: 12px; max-width: none; justify-content: space-between; flex-wrap: nowrap; }
   .demo-badge .demo-text { display: none; }
 }
+
+/* Item info chips (tradable, where it comes from) sit in the same row as the other badges. */
+.info-chips { display: contents; }
+.item-from { font-style: italic; }

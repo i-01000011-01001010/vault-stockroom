@@ -972,14 +972,6 @@
    ]
   },
   {
-   "id": "la-blue-ridge-caravan-coat",
-   "section": "looted",
-   "name": "Blue Ridge Caravan Coat",
-   "categories": [
-    "outfit"
-   ]
-  },
-  {
    "id": "la-hip-glasses",
    "section": "looted",
    "name": "Hip Glasses",
@@ -993,14 +985,6 @@
    "name": "Blood Eagle Leather Jacket and Jeans",
    "categories": [
     "outfit"
-   ]
-  },
-  {
-   "id": "la-american-trucker-cap",
-   "section": "looted",
-   "name": "American Trucker Cap",
-   "categories": [
-    "headwear"
    ]
   },
   {
@@ -1060,14 +1044,6 @@
    ]
   },
   {
-   "id": "la-black-eyepatch",
-   "section": "looted",
-   "name": "Black Eyepatch",
-   "categories": [
-    "headwear"
-   ]
-  },
-  {
    "id": "la-chally-the-moo-moo-mask",
    "section": "looted",
    "name": "Chally the Moo-Moo Mask",
@@ -1081,14 +1057,6 @@
    "name": "Chally the Moo-Moo Outfit",
    "categories": [
     "outfit"
-   ]
-  },
-  {
-   "id": "la-american-tank-helmet",
-   "section": "looted",
-   "name": "American Tank Helmet",
-   "categories": [
-    "headwear"
    ]
   },
   {
@@ -2809,6 +2777,14 @@
    "name": "Clean Fasnacht Pitman",
    "categories": [
     "fasnacht"
+   ]
+  },
+  {
+   "id": "la-army-helmet",
+   "section": "looted",
+   "name": "Army Helmet",
+   "categories": [
+    "headwear"
    ]
   }
  ]

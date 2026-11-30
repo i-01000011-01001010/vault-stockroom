@@ -31,6 +31,10 @@ function rowToItem(r) {
   const categories = parseJson(r.categories);
   if (categories) it.categories = categories;
   if (r.notes) it.notes = r.notes;
+  // Tradable: left out while it has not been checked, otherwise true or false.
+  if (r.tradable === 0 || r.tradable === 1) it.tradable = r.tradable === 1;
+  if (r.obtained_from) it.from = r.obtained_from;
+  if (r.obtained_note) it.fromNote = r.obtained_note;
   return it;
 }
 
@@ -71,7 +75,7 @@ export async function loadAll(db, { withDeleted = false } = {}) {
   const live = new Map();
   const removed = [];
   for (const r of itemRows.results) {
-    if (r.deleted) removed.push({ id: r.id, name: r.name, section: r.section_id });
+    if (r.deleted) removed.push({ id: r.id, name: r.name, section: r.section_id, source: r.source, version: r.catalog_version || "", from: r.obtained_from || "" });
     else live.set(r.id, r);
   }
   const planLearned = (planId) => {
@@ -149,6 +153,7 @@ export async function buildSnapshot(db) {
   const enabledIds = new Set(enabled.map((s) => s.id));
   // Plans and stock (resources, ammo) are long lists, so visitors only receive what is wanted or on offer.
   const sparseIds = new Set(enabled.filter((s) => s.kind === "plan" || s.kind === "stock").map((s) => s.id));
+  const planIds = new Set(enabled.filter((s) => s.kind === "plan").map((s) => s.id));
   const stockIds = new Set(enabled.filter((s) => s.kind === "stock").map((s) => s.id));
   // The wanted board has its own switch on the Sections tab.
   const boardOn = !(all.site.wanted && all.site.wanted.enabled === false);
@@ -156,15 +161,20 @@ export async function buildSnapshot(db) {
   const items = [];
   for (const it of all.items) {
     if (!enabledIds.has(it.section)) continue;
-    const { learned, offering, qtyHave, qtyWant, priceMode, priceLines, pricePer, priceNote, source, ...rest } = it;
-    // Wanted: flagged by the owner, not yet known (plans, recipes) and not already collected (loot).
+    const { learned, offering, qtyHave, qtyWant, priceMode, priceLines, pricePer, priceNote, source, tradable, ...rest } = it;
+    // Something marked as not tradable stays in the admin but is never listed. On a plan the mark means the
+    // item it crafts cannot be traded, so the plan itself is still listed with a note.
+    const isPlan = planIds.has(it.section);
+    if (tradable === false && !isPlan) continue;
+    // Wanted: flagged by the owner. Things already owned can be wanted too (for trade, for a friend, for stock).
     // Stock is wanted by amount, even while some is on hand.
     const stock = stockIds.has(it.section);
-    const want = boardOn && qtyWant > 0 && (stock || (!learned && !qtyHave));
+    const want = boardOn && qtyWant > 0;
     if (sparseIds.has(it.section)) {
       if (!want && !offering) continue;
     }
     const out = { ...rest, available: offering };
+    if (tradable === false && isPlan) out.noTrade = 1;
     if (qtyHave) out.qtyHave = qtyHave;
     if (want) out.want = stock ? qtyWant : 1;
     if (stock) out.stock = 1;

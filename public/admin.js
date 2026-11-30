@@ -178,6 +178,45 @@
     return box;
   }
 
+  const FROM_LABELS = { loot: "LOOT", vendor: "VENDOR", event: "EVENT", quest: "QUEST", scoreboard: "SCOREBOARD", atomic: "ATOMIC SHOP", first: "FALLOUT 1ST", other: "OTHER" };
+
+  // Whether the finished item can be traded and where it comes from. Saves as you change it.
+  // On a plan, the tick means the item the plan crafts can be traded.
+  function infoPanel(it, onChange) {
+    const plan = isPlan(it);
+    const box = el("div", { class: "price-panel" });
+    const msg = el("div", { class: "hint" });
+    const save = async (body) => {
+      try {
+        await api("/api/admin/items/" + it.id + "/info", "PUT", body);
+        if ("tradable" in body) { if (body.tradable === null) delete it.tradable; else it.tradable = body.tradable; }
+        if ("obtainedFrom" in body) { if (body.obtainedFrom) it.from = body.obtainedFrom; else delete it.from; }
+        if ("obtainedNote" in body) { if (body.obtainedNote) it.fromNote = body.obtainedNote; else delete it.fromNote; }
+        msg.textContent = "Saved.";
+        onChange();
+      } catch (e) { msg.textContent = e.message; }
+    };
+    const trade = el("select", { "aria-label": (plan ? "Can the crafted item be traded: " : "Can it be traded: ") + it.name },
+      el("option", { value: "", text: "NOT CHECKED YET" }),
+      el("option", { value: "yes", text: plan ? "YES, THE CRAFTED ITEM CAN BE TRADED" : "YES, TRADABLE" }),
+      el("option", { value: "no", text: plan ? "NO, THE CRAFTED ITEM CANNOT BE TRADED" : "NO, NOT TRADABLE" }));
+    trade.value = it.tradable === true ? "yes" : it.tradable === false ? "no" : "";
+    trade.addEventListener("change", () => save({ tradable: trade.value === "" ? null : trade.value === "yes" }));
+    const from = el("select", { "aria-label": "Where it comes from: " + it.name }, el("option", { value: "", text: "NOT SET" }),
+      ...Object.entries(FROM_LABELS).map(([v, l]) => el("option", { value: v, text: l })));
+    from.value = it.from || "";
+    from.addEventListener("change", () => save({ obtainedFrom: from.value || null }));
+    const note = el("input", { type: "text", maxlength: "120", style: "width:100%", placeholder: "For example: plan bought from a vendor with stamps", "aria-label": "Note on where it comes from: " + it.name });
+    note.value = it.fromNote || "";
+    note.addEventListener("change", () => save({ obtainedNote: note.value.trim() }));
+    box.append(
+      el("p", { class: "hint", text: plan ? "Tick whether the item this plan crafts can be traded once made. Items marked not tradable are never shown to visitors." : "Items marked not tradable stay here but are never shown to visitors." }),
+      el("label", { class: "fl", text: plan ? "CAN THE CRAFTED ITEM BE TRADED" : "TRADABLE" }), trade,
+      el("label", { class: "fl", text: "WHERE IT COMES FROM" }), from,
+      el("label", { class: "fl", text: "NOTE" }), note, msg);
+    return box;
+  }
+
   function itemRow(it) {
     const cur = effective(it);
     const stock = hasStock(it);
@@ -194,7 +233,7 @@
     const wantBox = el("input", { type: bulk ? "number" : "checkbox", "aria-label": "Wanted: " + it.name });
     if (bulk) { wantBox.min = "0"; wantBox.max = "9999"; wantBox.className = "qty-input"; wantBox.value = String(cur.qtyWant || 0); }
     else wantBox.checked = cur.qtyWant > 0;
-    const wantLabel = el("label", { class: "qty-label want-label", title: bulk ? "How many you are looking for. They show on the public Wanted Board." : "Show this on the public Wanted Board while you do not have it" }, "WANT ", wantBox);
+    const wantLabel = el("label", { class: "qty-label want-label", title: bulk ? "How many you are looking for. They show on the public Wanted Board." : "Show this on the public Wanted Board. It works on things you already have too, for trade, for a friend or for your stock." }, "WANT ", wantBox);
     const sum = el("small", { class: "price-sum" });
     const sync = () => {
       const now = effective(it);
@@ -203,9 +242,6 @@
       offering.checked = now.offering;
       if (qty) qty.value = String(now.qtyHave || 0);
       warn.style.display = offering.checked && none ? "" : "none";
-      // Only things you do not have can be wanted.
-      const have = stock ? now.qtyHave > 0 || learned.checked : learned.checked;
-      wantLabel.style.display = have && !bulk ? "none" : "";
       const text = priceSummary(now);
       sum.textContent = text ? "Asking: " + text : "";
       sum.style.display = text ? "" : "none";
@@ -340,6 +376,23 @@
       badges.append(lb);
     }
 
+    // Info: tradable and where it comes from. The chips show what is set, and the button opens the panel.
+    const infoChips = el("span", { class: "info-chips" });
+    const drawChips = () => {
+      infoChips.textContent = "";
+      if (it.tradable === false) infoChips.append(el("span", { class: "badge warn", text: plan ? "CRAFTED ITEM NOT TRADABLE" : "NOT TRADABLE", title: plan ? "The item this plan crafts cannot be traded" : "Hidden from visitors" }));
+      else if (it.tradable === true) infoChips.append(el("span", { class: "badge", text: "TRADABLE", title: "Confirmed tradable" }));
+      if (it.from) infoChips.append(el("span", { class: "badge", text: FROM_LABELS[it.from] || it.from.toUpperCase(), title: it.fromNote || "Where it comes from" }));
+    };
+    drawChips();
+    const infoBtn = el("button", { type: "button", class: "badge badge-btn", text: "INFO", title: "Tradable and where it comes from" });
+    let ip = null;
+    infoBtn.addEventListener("click", () => {
+      if (ip) { ip.remove(); ip = null; return; }
+      ip = infoPanel(it, drawChips);
+      wrap.append(ip);
+    });
+    badges.append(infoChips, infoBtn);
     if (it.source === "custom") badges.append(el("span", { class: "badge custom", text: "CUSTOM" }));
     // Delete takes two confirmations. Saying no at either one stops there.
     badges.append(el("button", {
@@ -434,9 +487,9 @@
     const warnN = real.filter((i) => { const e = effective(i); return e.offering && !e.learned; }).length;
     const planAll = DATA.items.filter(isPlan);
     const planKnown = planAll.filter((i) => effective(i).learned).length;
-    const planWanted = planAll.filter((i) => { const e = effective(i); return !e.learned && e.qtyWant > 0; }).length;
+    const planWanted = planAll.filter((i) => effective(i).qtyWant > 0).length;
 
-    root.append(el("p", { class: "hint", text: "LEARNED means you know the plan or recipe. OFFERING means visitors can see it on the public page. Offering something you have not learned is flagged so you can double check it. WANT puts something you do not have on the public WANTED board." }));
+    root.append(el("p", { class: "hint", text: "LEARNED means you know the plan or recipe. OFFERING means visitors can see it on the public page. Offering something you have not learned is flagged so you can double check it. WANT puts something on the public WANTED board, even if you already have it." }));
     const searchBox = el("input", { type: "text", class: "search-box", placeholder: "SEARCH...", "aria-label": "Search items", value: search });
     const bar = el("div", { class: "toolbar" }, searchBox,
       el("span", { class: "summary" },
@@ -460,7 +513,7 @@
         det.addEventListener("toggle", () => { if (det.open) openSections.add(sec.id); else openSections.delete(sec.id); });
         const l = all.filter((i) => effective(i).learned).length;
         const o = all.filter((i) => effective(i).offering).length;
-        const w = all.filter((i) => { const e = effective(i); return !e.learned && !(e.qtyHave > 0) && e.qtyWant > 0; }).length;
+        const w = all.filter((i) => effective(i).qtyWant > 0).length;
         const planSec = sec.kind === "plan";
         const stockSec = sec.kind === "stock";
         const forTrade = all.filter((i) => { const e = effective(i); return e.offering; }).length;
@@ -479,7 +532,7 @@
               ["all", "ALL", () => true],
               ["notknown", "NOT KNOWN", (i) => !effective(i).learned],
               ["known", "KNOWN", (i) => effective(i).learned],
-              ["wanted", "WANTED", (i) => { const e = effective(i); return !e.learned && !(e.qtyHave > 0) && e.qtyWant > 0; }],
+              ["wanted", "WANTED", (i) => effective(i).qtyWant > 0],
               ["trade", "FOR TRADE", (i) => { const e = effective(i); return e.offering || e.qtyHave > 0; }],
             ];
             const test = (FILTERS.find((f) => f[0] === planFilter) || FILTERS[0])[2];
@@ -495,7 +548,7 @@
               el("button", { type: "button", class: "btn", text: "MARK SHOWN KNOWN", onclick: () => { view.forEach((i) => setFlag(i, "learned", true)); draw(); } }),
               el("button", { type: "button", class: "btn", text: "WANT ALL SHOWN", onclick: () => { view.forEach(wantIfMissing); draw(); } }),
               el("button", { type: "button", class: "btn", text: "WANT NONE SHOWN", onclick: () => { view.forEach((i) => setFlag(i, "qtyWant", 0)); draw(); } })));
-            body.append(el("p", { class: "hint", text: "KNOWN means you have learned the plan. To trade a plan you hold, put the number of copies in QTY and tick OFFER. A plan you know can still be offered, which suits rare plans you keep out of your vendor. WHAT I WANT adds your asking caps, leader bobbleheads or a note, and visitors can negotiate. Plans you do not know and mark WANT appear on the public WANTED board. Open a group below to see its plans." }));
+            body.append(el("p", { class: "hint", text: "KNOWN means you have learned the plan. To trade a plan you hold, put the number of copies in QTY and tick OFFER. A plan you know can still be offered, which suits rare plans you keep out of your vendor. WHAT I WANT adds your asking caps, leader bobbleheads or a note, and visitors can negotiate. Plans you mark WANT appear on the public WANTED board, even ones you already know. Open a group below to see its plans." }));
             body.append(el("div", { class: "arow head" }, el("span", { text: "KNOWN" }), el("span", { text: "OFFER" }), el("span", { text: "PLAN" }), el("span")));
             if (!view.length) body.append(el("p", { class: "hint", text: "No plans match this filter." }));
             for (const g of PLAN_GROUPS) {
@@ -571,22 +624,35 @@
     root.append(deletedList());
   }
 
-  // Deleted standard items can be brought back here. Custom items are removed for good.
+  // Deleted standard items can be brought back here, or removed for good. Custom items are removed for good right away.
   function deletedList() {
     const gone = (DATA && DATA.deleted) || [];
     const det = el("details", { class: "sec" }, el("summary", { text: "DELETED ITEMS (" + gone.length + ")" }));
     const body = el("div", { class: "sec-body" });
     if (!gone.length) body.append(el("p", { class: "hint", text: "Nothing has been deleted." }));
     for (const g of gone) {
+      const sec = (DATA.sections.find((x) => x.id === g.section) || {}).title || g.section;
+      const origin = [sec, g.source === "custom" ? "your own item" : "catalog" + (g.version ? " " + g.version : ""), g.from ? "from: " + (FROM_LABELS[g.from] || g.from).toLowerCase() : ""].filter(Boolean).join(" / ");
       body.append(el("div", { class: "arow" }, el("span"), el("span"),
-        el("div", { class: "nm", text: g.name }),
-        el("div", { class: "badges" }, el("button", {
-          type: "button", class: "btn", text: "RESTORE",
-          onclick: async () => {
-            try { await api("/api/admin/items/" + g.id + "/restore", "POST", {}); await reload(); render(); say("Restored."); }
-            catch (e) { say(e.message, true); }
-          },
-        }))));
+        el("div", { class: "nm", text: g.name }, el("small", { text: origin })),
+        el("div", { class: "badges" },
+          el("button", {
+            type: "button", class: "btn", text: "RESTORE",
+            onclick: async () => {
+              try { await api("/api/admin/items/" + g.id + "/restore", "POST", {}); await reload(); render(); say("Restored."); }
+              catch (e) { say(e.message, true); }
+            },
+          }),
+          // Removing for good takes two confirmations. Saying no at either one stops there.
+          el("button", {
+            type: "button", class: "btn", text: "DELETE FOREVER", title: "Remove this item completely",
+            onclick: async () => {
+              if (!confirm("Remove \"" + g.name + "\" completely?")) return;
+              if (!confirm("Are you sure? \"" + g.name + "\" will be gone for good and cannot be restored.")) return;
+              try { await api("/api/admin/items/" + g.id + "/purge", "POST", {}); await reload(); render(); say("Removed for good."); }
+              catch (e) { say(e.message, true); }
+            },
+          }))));
     }
     det.append(body);
     return det;
