@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy:live": "wrangler d1 migrations apply DB --remote -c wrangler.private.toml --env live && wrangler deploy -c wrangler.private.toml --env live",
-    "deploy:demo": "wrangler d1 migrations apply DB --remote -c wrangler.private.toml --env demo && wrangler deploy -c wrangler.private.toml --env demo",
-    "demo:reset": "wrangler d1 migrations apply DB --remote -c wrangler.private.toml --env demo && wrangler d1 execute DB --remote -c wrangler.private.toml --env demo --file seed/demo.sql",
+    "deploy:demo": "node scripts/gen-demo-data.mjs && wrangler deploy -c wrangler.private.toml --env demo",
+    "demo:build": "node scripts/gen-demo-data.mjs",
+    "demo:local": "wrangler d1 migrations apply DB --local && wrangler d1 execute DB --local --file seed/demo.sql",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "catalog:seed": "node scripts/gen-seed.mjs",
     "mods:seed": "node scripts/gen-mods-seed.mjs",

@@ -30,7 +30,9 @@ ACCESS_AUD = "paste-the-application-audience-tag"
 ADMIN_EMAILS = "you@example.com"
 
 # ---- The public read-only demo --------------------------------------------------------------
-# Its own database, never your real one. DEMO_MODE=1 makes it read only.
+# The demo has NO database. It serves fixed sample data bundled with the Worker (src/demo-data.generated.js),
+# so it never spends the daily database limits. DEMO_MODE=1 turns that on. `npm run deploy:demo` rebuilds the
+# sample data and deploys, nothing else to run.
 [env.demo]
 name = "vault-stockroom-demo"
 routes = [{ pattern = "demo.example.com", custom_domain = true }]
@@ -39,12 +41,6 @@ routes = [{ pattern = "demo.example.com", custom_domain = true }]
 directory = "./public"
 binding = "ASSETS"
 run_worker_first = ["/api/*"]
-
-[[env.demo.d1_databases]]
-binding = "DB"
-database_name = "vault-stockroom-demo"
-database_id = "00000000-0000-0000-0000-000000000000"
-migrations_dir = "migrations"
 
 [env.demo.vars]
 DEMO_MODE = "1"

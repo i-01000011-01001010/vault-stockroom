@@ -66,13 +66,16 @@ If your network prefers IPv6 and Cloudflare times out, run `$env:NODE_OPTIONS="-
 
 ## Demo mode
 
-A second deployment with `DEMO_MODE = "1"` and its own database is a safe public demo. It shows made-up sample data, opens the admin without a login, and refuses every save and every order. A small DEMO MODE tag explains this to visitors.
+A second deployment with `DEMO_MODE = "1"` is a safe public demo. It uses **no database at all**, so visitors can never use up your daily database limits. It shows made-up sample data, opens the admin without a login, and refuses every save, request and message (HTTP 403, "read-only demo"). A small DEMO MODE tag explains this to visitors.
 
-1. `npx wrangler d1 create vault-stockroom-demo`, and paste its id into `[env.demo]` in `wrangler.private.toml`.
-2. `npm run demo:reset` loads the catalog and the sample data from `seed/demo.sql`. Run it again any time to put the demo back as it was.
-3. `npm run deploy:demo`.
+How it works: the sample data is built from the migrations, the catalog and `seed/demo.sql`, then bundled with the Worker as fixed answers in `src/demo-data.generated.js`. A visit does no database work and almost no CPU.
 
-Demo mode only switches on when no Cloudflare Access values are set, so it cannot be turned on by accident for a real site that has its admin locked.
+1. Add an `[env.demo]` section to `wrangler.private.toml` like the one in `wrangler.private.example.toml`. It has no database binding.
+2. `npm run deploy:demo` rebuilds the sample data and deploys. There are no migrations and no reset step.
+
+`npm run demo:build` rebuilds just the sample data file. Run it, and commit the result, after you change the catalog, a migration or `seed/demo.sql`. The tests fail with a clear message if the file is out of date, if a new GET route has no demo answer, or if anything in demo mode touches a database. `npm run demo:local` loads the same sample data into your local writable database for development.
+
+Demo mode only switches on when no Cloudflare Access values are set, so it cannot be turned on by accident for a real site that has its admin locked. It needs Node 22 or newer to build.
 
 ## Local development
 

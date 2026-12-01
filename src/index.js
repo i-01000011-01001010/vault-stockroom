@@ -9,18 +9,23 @@ import { getSnapshotText, snapshotVersion } from "./db.js";
 import { getSite } from "./settings.js";
 import { adminRoute } from "./admin.js";
 import { publicOrderRoute } from "./orders.js";
-import { isDemo } from "./demo.js";
+import { isDemo, demoFetch, refusingDb } from "./demo.js";
 
 // Settings such as open or closed, caps and page switches are read on page loads, together with the version of
 // the catalog snapshot. The answer is kept at the edge for ten seconds, so a busy site reads the database
 // a few times a minute instead of on every page view. An admin change clears the copy at once.
+/** What /api/site answers. The demo data generator calls this too, so the demo can never drift from the real shape. */
+export async function siteData(db, env) {
+  const [site, v] = await Promise.all([getSite(db), snapshotVersion(db)]);
+  return { site, v, ...(isDemo(env) ? { demo: true } : {}) };
+}
+
 async function publicSite(request, env, ctx) {
   const cache = caches.default;
   const key = new Request(new URL("/api/site", request.url));
   const hit = await cache.match(key);
   if (hit) return hit;
-  const [site, v] = await Promise.all([getSite(env.DB), snapshotVersion(env.DB)]);
-  const res = json({ site, v, ...(isDemo(env) ? { demo: true } : {}) }, 200, { "cache-control": "public, max-age=10" });
+  const res = json(await siteData(env.DB, env), 200, { "cache-control": "public, max-age=10" });
   ctx.waitUntil(cache.put(key, res.clone()));
   return res;
 }
@@ -52,6 +57,13 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     try {
+      // Demo mode never uses a database. Writes are refused first, the fixed sample answers are served from
+      // memory, and anything else that gets through (say, a route added later) meets a database that refuses.
+      if (isDemo(env)) {
+        const res = await demoFetch(request, env, url);
+        if (res) return res;
+        env = { ...env, DB: refusingDb() };
+      }
       if (url.pathname === "/api/site" && request.method === "GET") return await publicSite(request, env, ctx);
       if (url.pathname === "/api/catalog" && request.method === "GET") {
         return await publicCatalog(request, env, ctx);

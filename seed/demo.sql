@@ -2,8 +2,11 @@
 --
 -- The catalog (items, plans, mods) comes from the migrations. This file only sets what the owner would
 -- have chosen: what is learned, offered, wanted and priced, the site wording, and a few sample requests.
--- Running it again puts the demo back to exactly this state, so it doubles as the reset:
---   npm run demo:reset
+-- This file is the single source of truth for the demo's sample data. The public demo has no database: its answers
+-- are built from the migrations plus this file by `npm run demo:build` (deploy:demo does it for you) and bundled
+-- with the Worker as src/demo-data.generated.js. Run it again after editing this file.
+-- To load the same data into a local, writable database for development:  npm run demo:local
+-- Dates are written as 'now'. The build replaces them with a fixed date, so the output never changes by itself.
 
 DELETE FROM push_subs;
 DELETE FROM order_messages;
