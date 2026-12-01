@@ -136,7 +136,8 @@ test("every GET route in the real routers has a demo answer", () => {
 
 test("the bundled demo data is up to date with the migrations, the catalog and seed/demo.sql", async () => {
   const fresh = await buildDemoData();
-  assert.equal(fresh, fs.readFileSync(OUTPUT, "utf8"), "src/demo-data.generated.js is out of date. Run: npm run demo:build");
+  // Git on Windows may turn line endings into CRLF on checkout, which is not a real difference.
+  assert.equal(fresh, fs.readFileSync(OUTPUT, "utf8").replace(/\r\n/g, "\n"), "src/demo-data.generated.js is out of date. Run: npm run demo:build");
 });
 
 test("building the demo data twice gives identical output", async () => {

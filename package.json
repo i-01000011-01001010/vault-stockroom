@@ -1,6 +1,7 @@
 {
   "name": "vault-stockroom",
   "private": true,
+  "type": "module",
   "version": "2.0.0",
   "description": "A self-hosted trade and collection board for Fallout 76 players.",
   "scripts": {
